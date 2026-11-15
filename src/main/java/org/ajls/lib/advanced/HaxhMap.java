@@ -1,11 +1,14 @@
 package org.ajls.lib.advanced;
 
+import org.bukkit.Bukkit;
+
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 
 public class HaxhMap<K, V> {  //BiMultiMap<K, V>
     HashMap<K, HashSet<V>> hashMap;
+    HashMap<V, HashSet<K>> mirroredHashMap;
     public HaxhMap() {
         hashMap = new HashMap<>();
     }
@@ -13,15 +16,30 @@ public class HaxhMap<K, V> {  //BiMultiMap<K, V>
     public HashMap<K, HashSet<V>> getHashMap() {
         return hashMap;
     }
+    public HashMap<V, HashSet<K>> getMirroredHashMap() { return mirroredHashMap; }
+
 
     public boolean put(K key, V value) {
         HashSet<V> hashSet = new HashSet<>();
         if (hashMap.containsKey(key)) {
             hashSet = hashMap.get(key);
         }
-        boolean contains = hashSet.add(value);
+        boolean success = hashSet.add(value);
         hashMap.put(key, hashSet);
-        return contains;
+
+
+        HashSet<K> mirroredHashSet = new HashSet<>();
+        if (mirroredHashMap.containsKey(value)) {
+            mirroredHashSet = mirroredHashMap.get(value);
+        }
+        boolean mirroredSuccess = mirroredHashSet.add(key);
+        mirroredHashMap.put(value, mirroredHashSet);
+
+        if (mirroredSuccess != success) {
+            Bukkit.broadcastMessage("HaxhMap两个map不同步");
+        }
+
+        return success;
     }
 
     public HashSet<V> put(K key, HashSet<V> values) {
@@ -33,6 +51,15 @@ public class HaxhMap<K, V> {  //BiMultiMap<K, V>
             return hashMap.get(key).contains(value);
         }
         return false;
+    }
+
+    public boolean containsKey(K key) {
+        return hashMap.containsKey(key);
+    }
+
+    public boolean containsValue(V value) {
+        return mirroredHashMap.containsKey(value);
+//        return hashMap.containsValue(value);  //要遍历hashset了悲 还是改成维护两个map吧
     }
 
     public HashSet<V> getValues(K key, boolean notNull) {
@@ -52,46 +79,86 @@ public class HaxhMap<K, V> {  //BiMultiMap<K, V>
     }
 
     public HashSet<K> getKeys(V value, boolean notNull) {
-        HashSet<K> keys = new HashSet<>();
-        for (K key : hashMap.keySet()) {
-            HashSet<V> hashSet = hashMap.get(key);
-            if (hashSet.contains(value)) {
-                keys.add(key);
-            }
-        }
-        if (keys.isEmpty() && !notNull) {
-            return null;
+
+        HashSet<K> keys = mirroredHashMap.get(value);
+        if (notNull && (keys == null) ) {
+            keys = new HashSet<>();
         }
         return keys;
+
+
+//        HashSet<K> keys = new HashSet<>();
+//        for (K key : hashMap.keySet()) {
+//            HashSet<V> hashSet = hashMap.get(key);
+//            if (hashSet.contains(value)) {
+//                keys.add(key);
+//            }
+//        }
+//        if (keys.isEmpty() && !notNull) {
+//            return null;
+//        }
+//        return keys;
     }
 
     public HashSet<V> removeValues(K key) {
-        return hashMap.remove(key);
+        HashSet<V> values =  hashMap.remove(key);
+        for (V value : values) {
+            if (!removeMirrored(key, value)) {
+                Bukkit.broadcastMessage("HaxhMap两个map不同步");
+            };
+        }
+        return values;
     }
 
     public HashSet<K> removeKeys(V value) {
-        HashSet<K> keys = new HashSet<>();
-        for (K key : hashMap.keySet()) {
-            HashSet<V> hashSet = hashMap.get(key);
-            if (hashSet.contains(value)) {
-                keys.add(key);
-                hashSet.remove(value);
-                if (hashSet.isEmpty()) {
-                    hashMap.remove(key);
-                }
+        HashSet<K> keys =  mirroredHashMap.remove(value);
+        for (K key : keys) {
+            if (!remove(key, value)) {
+                Bukkit.broadcastMessage("HaxhMap两个map不同步");
             }
         }
-        if (keys.isEmpty()) {
-            return null;
-        }
         return keys;
+
+
+//        HashSet<K> keys = new HashSet<>();
+//        for (K key : hashMap.keySet()) {
+//            HashSet<V> hashSet = hashMap.get(key);
+//            if (hashSet.contains(value)) {
+//                keys.add(key);
+//                hashSet.remove(value);
+//                if (hashSet.isEmpty()) {
+//                    hashMap.remove(key);
+//                }
+//            }
+//        }
+//        if (keys.isEmpty()) {
+//            return null;
+//        }
+//        return keys;
     }
 
     public Set<K> keySet() {
         return hashMap.keySet();
     }
 
+    public Set<V> valueSet() {
+        return mirroredHashMap.keySet();
+    }
+
     public boolean remove(K key, V value) {
+        boolean removed = removeForward(key, value);
+        boolean mirroredRemoved = removeMirrored(key, value);
+
+
+        if (removed != mirroredRemoved) {
+            Bukkit.broadcastMessage("HaxhMap两个map不同步");
+        }
+
+        return removed;
+    }
+
+
+    private boolean removeForward(K key, V value) {
         HashSet<V> hashSet = hashMap.get(key);
         if (hashSet == null) {return false;}
         boolean removed = hashSet.remove(value);
@@ -101,7 +168,23 @@ public class HaxhMap<K, V> {  //BiMultiMap<K, V>
         else {
             hashMap.put(key, hashSet);
         }
+
         return removed;
+    }
+
+    private boolean removeMirrored(K key, V value) {
+        HashSet<K> mirroredHashSet = mirroredHashMap.get(value);
+        if (mirroredHashSet == null) {return false;}
+        boolean mirroredRemoved = mirroredHashSet.remove(key);
+        if (mirroredHashSet.isEmpty()) {
+            mirroredHashMap.remove(value);
+        }
+        else {
+            mirroredHashMap.put(value, mirroredHashSet);
+        }
+
+        return mirroredRemoved;
+
     }
 
 

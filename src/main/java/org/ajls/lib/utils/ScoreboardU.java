@@ -8,6 +8,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.*;
 
 public class ScoreboardU {
+    //todo 补充nullcheck
     //create scoreboard
     //should be forced
     //boolean forced
