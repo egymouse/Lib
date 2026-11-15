@@ -7,10 +7,9 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class HaxhMap<K, V> {  //BiMultiMap<K, V>
-    HashMap<K, HashSet<V>> hashMap;
-    HashMap<V, HashSet<K>> mirroredHashMap;
+    HashMap<K, HashSet<V>> hashMap = new HashMap<>();
+    HashMap<V, HashSet<K>> mirroredHashMap = new HashMap<>();
     public HaxhMap() {
-        hashMap = new HashMap<>();
     }
 
     public HashMap<K, HashSet<V>> getHashMap() {
