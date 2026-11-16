@@ -133,6 +133,7 @@ public class PlayerU extends LivingEntityU{
     }
 
     public static boolean isPlayerSameTeam(Player player1, Player player2) {
+        //todo 加到Lib里面
         if (player1 == null || player2 == null) return false;
         String teamName1 = ScoreboardU.getPlayerTeamName(player1, false);
         String teamName2 = ScoreboardU.getPlayerTeamName(player2, false);

@@ -49,8 +49,12 @@ public class HashBiMap<K, V> {
         return key;
     }
 
-    public boolean contains(K key) {
-        return backward.containsKey(key);
+    public boolean containsKey(K key) {
+        return forward.containsKey(key);
+    }
+
+    public boolean containsValue(V value) {
+        return forward.containsValue(value);
     }
 
     public int size() {

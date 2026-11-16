@@ -101,21 +101,27 @@ public class HaxhMap<K, V> {  //BiMultiMap<K, V>
 
     public HashSet<V> removeValues(K key) {
         HashSet<V> values =  hashMap.remove(key);
-        for (V value : values) {
-            if (!removeMirrored(key, value)) {
-                Bukkit.broadcastMessage("HaxhMap两个map不同步");
-            };
+        if (values != null) {
+            for (V value : values) {
+                if (!removeMirrored(key, value)) {
+                    Bukkit.broadcastMessage("HaxhMap两个map不同步");
+                };
+            }
         }
         return values;
     }
 
     public HashSet<K> removeKeys(V value) {
+
         HashSet<K> keys =  mirroredHashMap.remove(value);
-        for (K key : keys) {
-            if (!remove(key, value)) {
-                Bukkit.broadcastMessage("HaxhMap两个map不同步");
+        if (keys != null) {
+            for (K key : keys) {
+                if (!remove(key, value)) {
+                    Bukkit.broadcastMessage("HaxhMap两个map不同步");
+                }
             }
         }
+
         return keys;
 
 
