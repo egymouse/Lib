@@ -31,6 +31,10 @@ public class BukkitTaskMap<K> {
         return put(key, task, true);
     }
 
+    public BukkitTask get(K key) {
+        return tasks.get(key);
+    }
+
     public BukkitTask remove(K key) {
         BukkitTask removedTask = tasks.remove(key);
         if (removedTask != null) {
