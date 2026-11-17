@@ -11,7 +11,11 @@ public class HashBiMap<K, V> {
         return forward.get(key);
     }
 
-    public K getKey(V value) {
+    public V getByKey(K key) {
+        return forward.get(key);
+    }
+
+    public K getByValue(V value) {
         return backward.get(value);
     }
 
@@ -31,6 +35,14 @@ public class HashBiMap<K, V> {
 
         forward.put(key, value);
         backward.put(value, key);
+    }
+
+    public V removeByKey(K key) {
+        V value = forward.remove(key);
+        if (value != null) {
+            backward.remove(value);
+        }
+        return value;
     }
 
     public V remove(K key) {
