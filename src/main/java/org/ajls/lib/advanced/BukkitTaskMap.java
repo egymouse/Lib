@@ -10,7 +10,7 @@ public class BukkitTaskMap<K> {
         tasks = new HashMap<>();
     }
 
-    BukkitTask put(K key, BukkitTask task, boolean override) {
+    public BukkitTask put(K key, BukkitTask task, boolean override) {
         if (tasks.containsKey(key)) {
             BukkitTask removedTask = tasks.get(key);
             if (override) {
@@ -52,7 +52,7 @@ public class BukkitTaskMap<K> {
         return task;
     }
 
-    boolean contains(K key) {
+    public boolean contains(K key) {
         return tasks.containsKey(key);
     }
 
