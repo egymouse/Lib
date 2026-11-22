@@ -2,6 +2,7 @@ package org.ajls.lib.advanced;
 
 import org.bukkit.Bukkit;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
@@ -77,6 +78,14 @@ public class HaxhMap<K, V> {  //BiMultiMap<K, V>
         return getValues(key, false);
     }
 
+    //todo 新增getByKey和getByValue
+
+    public V get(K key) {
+        HashSet<V> values = hashMap.get(key);
+        if (values == null) return null;
+        return values.iterator().next();
+    }
+
     public HashSet<K> getKeys(V value, boolean notNull) {
 
         HashSet<K> keys = mirroredHashMap.get(value);
@@ -97,6 +106,15 @@ public class HaxhMap<K, V> {  //BiMultiMap<K, V>
 //            return null;
 //        }
 //        return keys;
+    }
+
+
+    //todo 一样新增removeBy
+
+    public V remove(K key) {
+        HashSet<V> values = removeValues(key);
+        if (values == null) return null;
+        return values.iterator().next();
     }
 
     public HashSet<V> removeValues(K key) {
@@ -150,6 +168,10 @@ public class HaxhMap<K, V> {  //BiMultiMap<K, V>
         return mirroredHashMap.keySet();
     }
 
+//    public Collection<V> values() {
+//        return hashMap.values();
+//    }
+
     public boolean remove(K key, V value) {
         boolean removed = removeForward(key, value);
         boolean mirroredRemoved = removeMirrored(key, value);
@@ -190,6 +212,12 @@ public class HaxhMap<K, V> {  //BiMultiMap<K, V>
 
         return mirroredRemoved;
 
+    }
+
+
+    public void clear() {
+        hashMap.clear();
+        mirroredHashMap.clear();
     }
 
 
