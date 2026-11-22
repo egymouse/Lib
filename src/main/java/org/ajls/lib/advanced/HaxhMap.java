@@ -122,7 +122,7 @@ public class HaxhMap<K, V> {  //BiMultiMap<K, V>
         if (values != null) {
             for (V value : values) {
                 if (!removeMirrored(key, value)) {
-                    Bukkit.broadcastMessage("HaxhMap两个map不同步");
+                    Bukkit.broadcastMessage("HaxhMap两个map不同步 removeValues");
                 };
             }
         }
@@ -135,7 +135,7 @@ public class HaxhMap<K, V> {  //BiMultiMap<K, V>
         if (keys != null) {
             for (K key : keys) {
                 if (!remove(key, value)) {
-                    Bukkit.broadcastMessage("HaxhMap两个map不同步");
+                    Bukkit.broadcastMessage("HaxhMap两个map不同步 removeKeys");
                 }
             }
         }
