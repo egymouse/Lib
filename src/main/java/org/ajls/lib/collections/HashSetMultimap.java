@@ -14,9 +14,9 @@ import java.util.Set;
  *
  * 支持 null key 和 null value，因为底层 HashMap / HashSet 支持。
  */
-public class HashSetMultimap<K, V> implements SetMultimap<K, V> {
+public class HashSetMultimap<K, V> {  // implements SetMultimap<K, V>
 
-    private final Map<K, Set<V>> map;
+    private final HashMap<K, HashSet<V>> map;
     private int size;
 
     public HashSetMultimap() {
@@ -24,7 +24,6 @@ public class HashSetMultimap<K, V> implements SetMultimap<K, V> {
         this.size = 0;
     }
 
-    @Override
     public boolean put(K key, V value) {
         Set<V> values = map.computeIfAbsent(key, k -> new HashSet<>());
 
@@ -36,16 +35,14 @@ public class HashSetMultimap<K, V> implements SetMultimap<K, V> {
         return added;
     }
 
-    @Override
-    public Set<V> get(K key) {
-        Set<V> values = map.get(key);
+    public HashSet<V> get(K key) {
+        HashSet<V> values = map.get(key);
         if (values == null) {
-            return Collections.emptySet();
+            return new HashSet<>();
         }
-        return Collections.unmodifiableSet(values);
+        return values;
     }
 
-    @Override
     public boolean remove(K key, V value) {
         Set<V> values = map.get(key);
         if (values == null) {
@@ -66,30 +63,31 @@ public class HashSetMultimap<K, V> implements SetMultimap<K, V> {
         return true;
     }
 
-    @Override
-    public Set<V> removeAll(K key) {
+    public HashSet<V> remove(K key) {
+        return removeAll(key);
+    }
+
+    public HashSet<V> removeAll(K key) {
         Set<V> removed = map.remove(key);
         if (removed == null) {
-            return Collections.emptySet();
+            Collections.emptySet();
+            return new HashSet<>();
         }
 
         size -= removed.size();
 
-        return Collections.unmodifiableSet(new HashSet<>(removed));
+        return new HashSet<>(removed);
     }
 
-    @Override
     public boolean containsEntry(K key, V value) {
         Set<V> values = map.get(key);
         return values != null && values.contains(value);
     }
 
-    @Override
     public boolean containsKey(K key) {
         return map.containsKey(key);
     }
 
-    @Override
     public boolean containsValue(V value) {
         for (Set<V> values : map.values()) {
             if (values.contains(value)) {
@@ -99,16 +97,14 @@ public class HashSetMultimap<K, V> implements SetMultimap<K, V> {
         return false;
     }
 
-    @Override
     public Set<K> keySet() {
         return Collections.unmodifiableSet(map.keySet());
     }
 
-    @Override
     public Set<Map.Entry<K, V>> entries() {
         Set<Map.Entry<K, V>> result = new HashSet<>();
 
-        for (Map.Entry<K, Set<V>> entry : map.entrySet()) {
+        for (Map.Entry<K, HashSet<V>> entry : map.entrySet()) {
             K key = entry.getKey();
             for (V value : entry.getValue()) {
                 result.add(new AbstractMap.SimpleImmutableEntry<>(key, value));
@@ -118,27 +114,22 @@ public class HashSetMultimap<K, V> implements SetMultimap<K, V> {
         return Collections.unmodifiableSet(result);
     }
 
-    @Override
-    public Map<K, Set<V>> asMap() {
-        return immutableMapCopy(map);
+    public HashMap<K, HashSet<V>> asMap() {
+        return map;
     }
 
-    @Override
     public int size() {
         return size;
     }
 
-    @Override
     public int keySize() {
         return map.size();
     }
 
-    @Override
     public boolean isEmpty() {
         return size == 0;
     }
 
-    @Override
     public void clear() {
         map.clear();
         size = 0;

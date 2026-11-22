@@ -13,6 +13,8 @@ public class HaxhMap<K, V> {  //BiMultiMap<K, V>
     public HaxhMap() {
     }
 
+    //todo 所有返回Null的都给我返回emptySet
+
     public HashMap<K, HashSet<V>> getHashMap() {
         return hashMap;
     }
