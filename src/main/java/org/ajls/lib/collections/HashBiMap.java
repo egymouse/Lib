@@ -66,7 +66,7 @@ public class HashBiMap<K, V> {
     }
 
     public boolean containsValue(V value) {
-        return forward.containsValue(value);
+        return backward.containsKey(value);
     }
 
     public int size() {
