@@ -2,6 +2,7 @@ package org.ajls.lib.utils;
 
 import org.ajls.lib.namespacedkeys.NamespacedKeys;
 import org.bukkit.Bukkit;
+import org.bukkit.Color;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeModifier;
@@ -10,6 +11,7 @@ import org.bukkit.entity.Item;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
@@ -287,6 +289,18 @@ public class ItemStackU {
      }
 
      //TODO: generate itemMeta if it don't have one
+
+
+    public static ItemStack setLeatherArmorColor(ItemStack itemStack, Color color) {
+        if (itemStack == null) return itemStack;
+        ItemMeta itemMeta = itemStack.getItemMeta();
+        if (itemMeta == null) return itemStack;
+        if (!(itemMeta instanceof LeatherArmorMeta)) return itemStack;
+        LeatherArmorMeta leatherArmorMeta = (LeatherArmorMeta) itemMeta;
+        leatherArmorMeta.setColor(color);  //Color.fromBGR(color)
+        itemStack.setItemMeta(leatherArmorMeta);
+        return itemStack;
+    }
 
 
 
