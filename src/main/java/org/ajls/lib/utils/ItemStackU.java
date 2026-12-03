@@ -1,5 +1,6 @@
 package org.ajls.lib.utils;
 
+import org.ajls.lib.Lib;
 import org.ajls.lib.namespacedkeys.NamespacedKeys;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
@@ -14,6 +15,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.LeatherArmorMeta;
 import org.bukkit.inventory.meta.PotionMeta;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.potion.PotionType;
@@ -155,6 +157,28 @@ public class ItemStackU {
     public static ItemStack setAttributePlayerBlockRange(ItemStack itemStack, int amountPts) {
         ItemMeta itemMeta = itemStack.getItemMeta();
         itemMeta.addAttributeModifier(Attribute.PLAYER_BLOCK_INTERACTION_RANGE, new AttributeModifier("generic.playerBlockRange", amountPts, AttributeModifier.Operation.ADD_NUMBER));  //PLAYER_BLOCK_INTERACTION_RANGE
+        itemStack.setItemMeta(itemMeta);
+        return itemStack;
+    }
+
+
+    public static ItemStack setAttributePlayerEntityRange(ItemStack itemStack, double amountPts) {
+        ItemMeta itemMeta = itemStack.getItemMeta();
+        if (itemMeta == null) return itemStack;  //todo 那万一真的是null怎么折腾？创建一个新的？
+
+        // 1. 创建 NamespacedKey，避免命名冲突。命名空间建议用你的插件名。
+        NamespacedKey key = new NamespacedKey(JavaPlugin.getPlugin(Lib.class), "entity_interaction_range_bonus");
+
+        // 2. 使用 NamespacedKey 构造 AttributeModifier
+        AttributeModifier modifier = new AttributeModifier(
+                key,
+                amountPts, // 建议使用 double 类型，以支持更精细的数值（如 0.5）
+                AttributeModifier.Operation.ADD_NUMBER
+        );
+
+        // 3. 为实体交互距离属性添加修饰符
+        itemMeta.addAttributeModifier(Attribute.PLAYER_ENTITY_INTERACTION_RANGE, modifier);
+
         itemStack.setItemMeta(itemMeta);
         return itemStack;
     }
