@@ -97,6 +97,7 @@ public class ItemStackU {
                 loresList.remove(lore);
             }
         }
+        itemStack.setItemMeta(itemMeta);
         return itemStack;
     }
 
