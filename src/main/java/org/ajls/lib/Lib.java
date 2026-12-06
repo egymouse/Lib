@@ -8,7 +8,10 @@ import org.ajls.lib.internal.dispatcher.EventDispatcher;
 import org.ajls.lib.internal.registry.BukkitEventBinder;
 import org.ajls.lib.listeners.GeneralListener;
 import org.ajls.lib.references.Time;
+import org.ajls.lib.scheduler.LibScheduler;
+import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitScheduler;
 
 public final class Lib extends JavaPlugin {
     static Lib plugin;
@@ -27,6 +30,12 @@ public final class Lib extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new InventoryListener(), this);
         getCommand("d").setExecutor(new D());
         getCommand("rl").setExecutor(new Rl());
+
+
+        BukkitScheduler bukkitScheduler = Bukkit.getServer().getScheduler();
+        bukkitScheduler.runTaskTimer(Lib.getLib(), () -> {
+            LibScheduler.
+        },1 ,1);
 
 
     }

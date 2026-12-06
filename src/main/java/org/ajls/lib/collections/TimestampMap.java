@@ -4,6 +4,7 @@ import org.ajls.lib.queue.HeapNode;
 import org.ajls.lib.queue.IndexedBinaryHeap;
 import org.ajls.lib.queue.IndexedIntBinaryHeap;
 import org.ajls.lib.queue.IntHeapNode;
+import org.ajls.lib.scheduler.LibScheduler;
 import org.bukkit.Bukkit;
 
 import java.util.Comparator;
@@ -11,8 +12,6 @@ import java.util.HashMap;
 
 public class TimestampMap<K> {
     public HashMap<K, IntHeapNode> map = new HashMap<>();
-    public IndexedIntBinaryHeap heap = new IndexedIntBinaryHeap();
-
     public TimestampMap() {
 
     }
@@ -28,7 +27,7 @@ public class TimestampMap<K> {
         }
 
         int index = node.getIndex();
-        heap.updateElement(node, currentTick+offset);
+        LibScheduler.getTimestampHeap().updateElement(node, currentTick+offset);
         return node;
 
     }
@@ -37,15 +36,4 @@ public class TimestampMap<K> {
         return map.containsKey(key);
     }
 
-    public void tick() {
-        while (true) {
-            IntHeapNode node = heap.get(0);
-            int timestamp = node.getValue();
-            int currentTick = Bukkit.getCurrentTick();
-            if (timestamp > currentTick) {
-                break;
-            }
-            heap.pop();
-        }
-    }
 }
