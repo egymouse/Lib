@@ -1,4 +1,4 @@
-package org.ajls.lib.advanced.index;
+package org.ajls.lib.index;
 
 public interface Indexed {
     public int getIndex();

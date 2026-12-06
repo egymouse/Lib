@@ -1,6 +1,6 @@
 package org.ajls.lib.queue;
 
-import org.ajls.lib.advanced.index.Indexed;
+import org.ajls.lib.index.Indexed;
 
 public class HeapNode<E> implements Indexed {
     E element;
