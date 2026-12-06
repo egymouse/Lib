@@ -15,7 +15,10 @@ public class TimestampMap<K> {
     }
 
     public void remove(K key) {
-
+        KeyedIntHeapNode<K> node = map.remove(key);
+        if (node != null) {
+            heap.remove(node.getIndex());
+        }
     }
     public void set(K key, int offset) {
         if (offset < 0) {

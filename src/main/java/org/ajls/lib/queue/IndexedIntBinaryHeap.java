@@ -34,6 +34,13 @@ public class IndexedIntBinaryHeap {
         }
     }
 
+    public void remove(int index) {
+        IntHeapNode last = this.heap[--size];
+        this.heap[index] = last;
+        last.setIndex(index);
+        this.siftDown(index);
+    }
+
     public void clear() {
         this.size = 0;
     }
