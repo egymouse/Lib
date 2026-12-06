@@ -1,10 +1,8 @@
 package org.ajls.lib.queue;
 
-import org.ajls.lib.advanced.index.Index;
-
 import java.util.Comparator;
 
-public class IndexedBinaryHeap<E extends Index> {
+public class IndexedBinaryHeap<E> {
 
     private final Comparator<? super E> comparator;
 

@@ -1,8 +1,8 @@
 package org.ajls.lib.queue;
 
-import org.ajls.lib.advanced.index.Index;
+import org.ajls.lib.advanced.index.Indexed;
 
-public class HeapNode<E> implements Index{
+public class HeapNode<E> implements Indexed {
     E element;
     int index = -1;
 
@@ -25,8 +25,7 @@ public class HeapNode<E> implements Index{
     }
 
 
-    public HeapNode(E element, int index) {
+    public HeapNode(E element) {
         this.element = element;
-        this.index = index;
     }
 }
