@@ -14,14 +14,16 @@ public class TimestampMap<K> {
 
     }
 
-    public IntHeapNode put(K key, int offset) {
+    public KeyedIntHeapNode<K> put(K key, int offset) {
         if (offset <= 0) {
             throw new IllegalArgumentException();
         }
         int currentTick = Bukkit.getCurrentTick();
-        IntHeapNode node = map.get(key);
+        KeyedIntHeapNode<K> node = map.get(key);
         if (node == null) {
-            return map.put(key, new KeyedIntHeapNode<>(key, currentTick + offset));
+            node = new KeyedIntHeapNode<>(key, currentTick + offset);
+            heap.insert(node);
+            return map.put(key, node);
         }
 
         int index = node.getIndex();
@@ -36,15 +38,14 @@ public class TimestampMap<K> {
 
     public void tick() {
         while (!heap.isEmpty()) {
-            IntHeapNode node = heap.get(0);
+            KeyedIntHeapNode<K> node = (KeyedIntHeapNode<K>) heap.get(0);
             int timestamp = node.getValue();
             int currentTick = Bukkit.getCurrentTick();
             if (timestamp > currentTick) {
                 break;
             }
             heap.pop();
-            KeyedIntHeapNode<K> keyedIntHeapNode = (KeyedIntHeapNode<K>) node;
-            map.remove(keyedIntHeapNode.getKey());
+            map.remove(node.getKey());
         }
     }
 }
