@@ -64,7 +64,7 @@ public class IndexedIntBinaryHeap {
     public void updateElement(IntHeapNode heapNode, int newValue) {
         int oldValue = heapNode.getValue();
         heapNode.setValue(newValue);
-        if (oldValue <= newValue) {
+        if (oldValue >= newValue) {
             this.siftUp(heapNode.getIndex());
         } else {
             this.siftDown(heapNode.getIndex());

@@ -56,7 +56,7 @@ public class IndexedBinaryHeap<E> {
         E oldElement = heapNode.getElement();
         heapNode.setElement(newElement);
         int cmp = comparator.compare(oldElement, newElement);
-        if (cmp <= 0) {
+        if (cmp >= 0) {
             this.siftUp(heapNode.getIndex());
         } else {
             this.siftDown(heapNode.getIndex());

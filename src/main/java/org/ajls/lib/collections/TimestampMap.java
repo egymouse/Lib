@@ -14,21 +14,44 @@ public class TimestampMap<K> {
 
     }
 
-    public KeyedIntHeapNode<K> put(K key, int offset) {
-        if (offset <= 0) {
+    public void remove(K key) {
+
+    }
+    public void set(K key, int offset) {
+        if (offset < 0) {
             throw new IllegalArgumentException();
         }
-        int currentTick = Bukkit.getCurrentTick();
-        KeyedIntHeapNode<K> node = map.get(key);
-        if (node == null) {
-            node = new KeyedIntHeapNode<>(key, currentTick + offset);
-            heap.insert(node);
-            return map.put(key, node);
+        else if (offset == 0) {
+            remove(key);
+        }
+        else {
+            int currentTick = Bukkit.getCurrentTick();
+            KeyedIntHeapNode<K> node = map.get(key);
+            if (node == null) {
+                node = new KeyedIntHeapNode<>(key, currentTick + offset);
+                heap.insert(node);
+                map.put(key, node);
+            }
+
+            heap.updateElement(node, currentTick+offset);
+        }
+    }
+
+    public void put(K key, int offset) {
+        if (offset < 0) {
+            throw new IllegalArgumentException();
+        }
+        else if (offset == 0) {
+            remove(key);
+        }
+        else {
+            int currentTick = Bukkit.getCurrentTick();
+            KeyedIntHeapNode<K> node = map.get(key);
+            if (node == null || node.getValue() < offset) {
+                set(key, offset);
+            }
         }
 
-        int index = node.getIndex();
-        heap.updateElement(node, currentTick+offset);
-        return node;
 
     }
 
@@ -37,10 +60,10 @@ public class TimestampMap<K> {
     }
 
     public void tick() {
+        int currentTick = Bukkit.getCurrentTick();
         while (!heap.isEmpty()) {
             KeyedIntHeapNode<K> node = (KeyedIntHeapNode<K>) heap.get(0);
             int timestamp = node.getValue();
-            int currentTick = Bukkit.getCurrentTick();
             if (timestamp > currentTick) {
                 break;
             }
