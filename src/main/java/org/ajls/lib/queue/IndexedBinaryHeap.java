@@ -35,8 +35,44 @@ public class IndexedBinaryHeap<E> {
         }
     }
 
+    public void remove(int index) {
+        if (index >= this.size || index < 0) {
+            throw new IndexOutOfBoundsException();
+        }
+
+        HeapNode<E> removed = this.heap[index];
+
+        if (index == this.size - 1) {
+            this.heap[--this.size] = null;
+        }
+        else {
+            HeapNode<E> last = this.heap[--this.size];
+            this.heap[this.size] = null;
+
+            this.heap[index] = last;
+            last.setIndex(index);
+            if (comparator.compare(removed.getElement(), last.getElement()) >= 0) {
+                siftUp(index);
+            }
+            else {
+                this.siftDown(index);
+            }
+        }
+
+        removed.setIndex(-1);
+    }
+
     public void clear() {
-        this.size = 0;
+        while (this.size > 0) {
+            heap[--this.size] = null;
+        }
+    }
+
+    public HeapNode<E> get(int index) {
+        if (index < 0 || index >= this.size) {
+            throw new IndexOutOfBoundsException();
+        }
+        return this.heap[index];
     }
 
     public HeapNode<E> pop() {
@@ -61,6 +97,11 @@ public class IndexedBinaryHeap<E> {
         } else {
             this.siftDown(heapNode.getIndex());
         }
+    }
+
+    public void update(HeapNode<E> heapNode) {
+        this.siftUp(heapNode.getIndex());
+        this.siftDown(heapNode.getIndex());
     }
 
     private void siftUp(int index) {

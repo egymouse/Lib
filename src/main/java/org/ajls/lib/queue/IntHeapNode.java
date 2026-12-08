@@ -6,21 +6,21 @@ public class IntHeapNode implements Indexed {
     int value;
     int index = -1;
 
-    public int getValue() {
+    public final int getValue() {
         return value;
     }
 
-    public void setValue(int value) {
+    public final void setValue(int value) {
         this.value = value;
     }
 
     @Override
-    public int getIndex() {
+    public final int getIndex() {
         return index;
     }
 
     @Override
-    public void setIndex(int index) {
+    public final void setIndex(int index) {
         this.index = index;
     }
 

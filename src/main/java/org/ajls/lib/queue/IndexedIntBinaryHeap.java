@@ -35,14 +35,36 @@ public class IndexedIntBinaryHeap {
     }
 
     public void remove(int index) {
-        IntHeapNode last = this.heap[--size];
-        this.heap[index] = last;
-        last.setIndex(index);
-        this.siftDown(index);
+        if (index >= this.size || index < 0) {
+            throw new IndexOutOfBoundsException();
+        }
+
+        IntHeapNode removed = this.heap[index];
+
+        if (index == this.size - 1) {
+            this.heap[--this.size] = null;
+        }
+        else {
+            IntHeapNode last = this.heap[--this.size];
+            this.heap[this.size] = null;
+
+            this.heap[index] = last;
+            last.setIndex(index);
+            if (removed.getValue() >= last.getValue()) {
+                siftUp(index);
+            }
+            else {
+                this.siftDown(index);
+            }
+        }
+
+        removed.setIndex(-1);
     }
 
     public void clear() {
-        this.size = 0;
+        while (this.size > 0) {
+            heap[--this.size] = null;
+        }
     }
 
     public IntHeapNode get(int index) {

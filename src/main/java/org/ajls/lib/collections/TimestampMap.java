@@ -1,23 +1,29 @@
 package org.ajls.lib.collections;
 
 import org.ajls.lib.queue.*;
+import org.ajls.lib.scheduler.LibScheduler;
 import org.bukkit.Bukkit;
 
-import java.util.Comparator;
 import java.util.HashMap;
 
 public class TimestampMap<K> {
     public HashMap<K, KeyedIntHeapNode<K>> map = new HashMap<>();
     private final IndexedIntBinaryHeap heap = new IndexedIntBinaryHeap();
+    private final HeapNode<IndexedIntBinaryHeap> heapHeapNode = new HeapNode<>(heap);
 
     public TimestampMap() {
-
+        LibScheduler.getTimestampHeapHeap().insert(heapHeapNode);
+        LibScheduler.registerHeapToTick(heap);
     }
 
     public void remove(K key) {
         KeyedIntHeapNode<K> node = map.remove(key);
         if (node != null) {
-            heap.remove(node.getIndex());
+            int index = node.getIndex();
+            heap.remove(index);
+            if (index == 0) {
+                LibScheduler.getTimestampHeapHeap().update(heapHeapNode);
+            }
         }
     }
     public void set(K key, int offset) {
@@ -35,8 +41,11 @@ public class TimestampMap<K> {
                 heap.insert(node);
                 map.put(key, node);
             }
+            else {
+                heap.updateElement(node, currentTick+offset);
+            }
 
-            heap.updateElement(node, currentTick+offset);
+            LibScheduler.getTimestampHeapHeap().update(heapHeapNode);
         }
     }
 

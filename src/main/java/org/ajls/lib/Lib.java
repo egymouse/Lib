@@ -32,10 +32,10 @@ public final class Lib extends JavaPlugin {
         getCommand("rl").setExecutor(new Rl());
 
 
-//        BukkitScheduler bukkitScheduler = Bukkit.getServer().getScheduler();
-//        bukkitScheduler.runTaskTimer(Lib.getLib(), () -> {
-//            LibScheduler.
-//        },1 ,1);
+        BukkitScheduler bukkitScheduler = Bukkit.getServer().getScheduler();
+        bukkitScheduler.runTaskTimer(Lib.getLib(), () -> {
+            LibScheduler.tick();
+        },1 ,1);
 
 
     }

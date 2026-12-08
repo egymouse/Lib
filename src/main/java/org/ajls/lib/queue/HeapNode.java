@@ -6,21 +6,21 @@ public class HeapNode<E> implements Indexed {
     E element;
     int index = -1;
 
-    public E getElement() {
+    public final E getElement() {
         return element;
     }
 
-    public void setElement(E element) {
+    public final void setElement(E element) {
         this.element = element;
     }
 
     @Override
-    public int getIndex() {
+    public final int getIndex() {
         return index;
     }
 
     @Override
-    public void setIndex(int index) {
+    public final void setIndex(int index) {
         this.index = index;
     }
 
