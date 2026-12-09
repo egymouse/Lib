@@ -2,7 +2,7 @@ package org.ajls.lib.queue;
 
 import java.util.Comparator;
 
-public class IndexedBinaryHeap<E> {
+public class IndexedBinaryHeap<N extends HeapNode<E>, E> {
 
     private final Comparator<? super E> comparator;
 
@@ -14,16 +14,16 @@ public class IndexedBinaryHeap<E> {
 
 
 
-    private HeapNode<E>[] heap = new HeapNode[128]; // CraftBukkit - reduce default size
+    private N[] heap = (N[]) new Object[128]; // CraftBukkit - reduce default size
     private int size;
 
 
-    public HeapNode<E> insert(HeapNode<E> heapNode) {
+    public N insert(N heapNode) {
         if (heapNode.getIndex() >= 0) {
             throw new IllegalStateException("OW KNOWS!");
         } else {
             if (this.size == this.heap.length) {
-                HeapNode[] newHeap = new HeapNode[this.size << 1];
+                N[] newHeap = (N[]) new Object[this.size << 1];
                 System.arraycopy(this.heap, 0, newHeap, 0, this.size);
                 this.heap = newHeap;
             }
@@ -40,13 +40,13 @@ public class IndexedBinaryHeap<E> {
             throw new IndexOutOfBoundsException();
         }
 
-        HeapNode<E> removed = this.heap[index];
+        N removed = this.heap[index];
 
         if (index == this.size - 1) {
             this.heap[--this.size] = null;
         }
         else {
-            HeapNode<E> last = this.heap[--this.size];
+            N last = this.heap[--this.size];
             this.heap[this.size] = null;
 
             this.heap[index] = last;
@@ -68,15 +68,15 @@ public class IndexedBinaryHeap<E> {
         }
     }
 
-    public HeapNode<E> get(int index) {
+    public N get(int index) {
         if (index < 0 || index >= this.size) {
             throw new IndexOutOfBoundsException();
         }
         return this.heap[index];
     }
 
-    public HeapNode<E> pop() {
-        HeapNode minNode = this.heap[0];
+    public N pop() {
+        N minNode = this.heap[0];
 
         this.heap[0] = this.heap[--this.size];
         this.heap[this.size] = null;
@@ -88,7 +88,7 @@ public class IndexedBinaryHeap<E> {
         return minNode;
     }
 
-    public void updateElement(HeapNode<E> heapNode, E newElement) {
+    public void updateElement(N heapNode, E newElement) {
         E oldElement = heapNode.getElement();
         heapNode.setElement(newElement);
         int cmp = comparator.compare(oldElement, newElement);
@@ -99,19 +99,19 @@ public class IndexedBinaryHeap<E> {
         }
     }
 
-    public void update(HeapNode<E> heapNode) {
+    public void update(N heapNode) {
         this.siftUp(heapNode.getIndex());
         this.siftDown(heapNode.getIndex());
     }
 
     private void siftUp(int index) {
-        HeapNode<E> heapNode = this.heap[index];
+        N heapNode = this.heap[index];
         E element = heapNode.getElement();
 
         int parentIdx;
         for (; index > 0; index = parentIdx) {
             parentIdx = (index - 1) >> 1;
-            HeapNode<E> parentNode = this.heap[parentIdx];
+            N parentNode = this.heap[parentIdx];
 
             if (comparator.compare(element, parentNode.getElement()) >= 0) {
                 break;
@@ -126,7 +126,7 @@ public class IndexedBinaryHeap<E> {
     }
 
     private void siftDown(int index) {
-        HeapNode<E> heapNode = this.heap[index];
+        N heapNode = this.heap[index];
         E element = heapNode.getElement();
 
         while (true) {
@@ -137,14 +137,14 @@ public class IndexedBinaryHeap<E> {
                 break;
             }
 
-            HeapNode<E> leftNode = this.heap[leftChildIdx];
+            N leftNode = this.heap[leftChildIdx];
             E leftElement = leftNode.getElement();
 
-            HeapNode<E> rightNode;
+            N rightNode;
             E rightElement;
 
 
-            HeapNode<E> childNode = leftNode;
+            N childNode = leftNode;
             E childElement = leftElement;
             int childIdx = leftChildIdx;
 

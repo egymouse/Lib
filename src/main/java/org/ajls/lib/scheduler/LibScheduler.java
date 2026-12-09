@@ -11,7 +11,8 @@ import java.util.ArrayList;
 import java.util.Comparator;
 
 public class LibScheduler {
-    private static final IndexedBinaryHeap<? extends TimestampMap<?>> TIMESTAMP_MAP_HEAP = new IndexedBinaryHeap<>(
+    private static final IndexedBinaryHeap<HeapNode<? extends TimestampMap<?>>, ? extends TimestampMap<?>> TIMESTAMP_MAP_HEAP
+            = new IndexedBinaryHeap<HeapNode<? extends TimestampMap<?>>, TimestampMap<?>>(
             new Comparator<TimestampMap<?>>() {
                 @Override
                 public int compare(TimestampMap o1, TimestampMap o2) {
@@ -24,7 +25,7 @@ public class LibScheduler {
     //todo 维护一个堆的堆很麻烦 尤其是内部堆tick的时候你怎么知道这个堆是否注册，如果注册是否更新了顶部元素
 
 
-    public static IndexedBinaryHeap<? extends TimestampMap<?>> getTimestampMapHeap() {
+    public static IndexedBinaryHeap<HeapNode<? extends TimestampMap<?>>, ? extends TimestampMap<?>> getTimestampMapHeap() {
         return TIMESTAMP_MAP_HEAP;
     }
 
