@@ -3,6 +3,7 @@ package org.ajls.lib.queue;
 import java.util.Comparator;
 
 public class IndexedBinaryHeap<E> {
+    //todo 折腾这些奇特诡异的 ??? 的generics
 
     private final Comparator<? super E> comparator;
 
