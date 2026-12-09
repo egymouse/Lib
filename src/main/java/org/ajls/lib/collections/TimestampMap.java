@@ -9,11 +9,11 @@ import java.util.HashMap;
 public class TimestampMap<K> {
     public HashMap<K, KeyedIntHeapNode<K>> map = new HashMap<>();
     private final IndexedIntBinaryHeap heap = new IndexedIntBinaryHeap();
-    private final HeapNode<IndexedIntBinaryHeap> heapHeapNode = new HeapNode<>(heap);
+    private final HeapNode<TimestampMap<K>> timestampMapHeapNode = new HeapNode<>(this);
 
     public TimestampMap() {
-        LibScheduler.getTimestampHeapHeap().insert(heapHeapNode);
-        LibScheduler.registerHeapToTick(heap);
+        LibScheduler.getTimestampMapHeap().insert(timestampMapHeapNode.widen());
+        LibScheduler.registerTimestampMap(this);
     }
 
     public void remove(K key) {
@@ -22,7 +22,7 @@ public class TimestampMap<K> {
             int index = node.getIndex();
             heap.remove(index);
             if (index == 0) {
-                LibScheduler.getTimestampHeapHeap().update(heapHeapNode);
+                LibScheduler.getTimestampMapHeap().update(timestampMapHeapNode.widen());
             }
         }
     }
@@ -45,7 +45,7 @@ public class TimestampMap<K> {
                 heap.updateElement(node, currentTick+offset);
             }
 
-            LibScheduler.getTimestampHeapHeap().update(heapHeapNode);
+            LibScheduler.getTimestampMapHeap().update(timestampMapHeapNode.widen());
         }
     }
 
@@ -67,12 +67,17 @@ public class TimestampMap<K> {
 
     }
 
+    public IndexedIntBinaryHeap getHeap() {
+        return heap;
+    }
+
     public boolean containsKey(K key) {
         return map.containsKey(key);
     }
 
-    public void tick() {
+    public boolean tick() {
         int currentTick = Bukkit.getCurrentTick();
+        boolean popped = false;
         while (!heap.isEmpty()) {
             KeyedIntHeapNode<K> node = (KeyedIntHeapNode<K>) heap.get(0);
             int timestamp = node.getValue();
@@ -80,7 +85,12 @@ public class TimestampMap<K> {
                 break;
             }
             heap.pop();
+            popped = true;
             map.remove(node.getKey());
         }
+        if (popped) {
+            LibScheduler.getTimestampMapHeap().update(timestampMapHeapNode.widen());
+        }
+        return popped;
     }
 }

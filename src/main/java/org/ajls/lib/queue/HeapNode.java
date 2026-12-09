@@ -14,6 +14,11 @@ public class HeapNode<E> implements Indexed {
         this.element = element;
     }
 
+    @SuppressWarnings("unchecked")
+    public <T> HeapNode<T> widen() {
+        return (HeapNode<T>) this;
+    }
+
     @Override
     public final int getIndex() {
         return index;
