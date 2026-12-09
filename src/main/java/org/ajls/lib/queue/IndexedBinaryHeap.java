@@ -2,7 +2,7 @@ package org.ajls.lib.queue;
 
 import java.util.Comparator;
 
-public class IndexedBinaryHeap<N extends HeapNode<E>, E> {
+public class IndexedBinaryHeap<E> {
 
     private final Comparator<? super E> comparator;
 
@@ -14,16 +14,16 @@ public class IndexedBinaryHeap<N extends HeapNode<E>, E> {
 
 
 
-    private N[] heap = (N[]) new Object[128]; // CraftBukkit - reduce default size
+    private HeapNode<E>[] heap = new HeapNode[128]; // CraftBukkit - reduce default size
     private int size;
 
 
-    public N insert(N heapNode) {
+    public HeapNode<E> insert(HeapNode<E> heapNode) {
         if (heapNode.getIndex() >= 0) {
             throw new IllegalStateException("OW KNOWS!");
         } else {
             if (this.size == this.heap.length) {
-                N[] newHeap = (N[]) new Object[this.size << 1];
+                HeapNode[] newHeap = new HeapNode[this.size << 1];
                 System.arraycopy(this.heap, 0, newHeap, 0, this.size);
                 this.heap = newHeap;
             }
@@ -40,13 +40,13 @@ public class IndexedBinaryHeap<N extends HeapNode<E>, E> {
             throw new IndexOutOfBoundsException();
         }
 
-        N removed = this.heap[index];
+        HeapNode<E> removed = this.heap[index];
 
         if (index == this.size - 1) {
             this.heap[--this.size] = null;
         }
         else {
-            N last = this.heap[--this.size];
+            HeapNode<E> last = this.heap[--this.size];
             this.heap[this.size] = null;
 
             this.heap[index] = last;
@@ -68,15 +68,15 @@ public class IndexedBinaryHeap<N extends HeapNode<E>, E> {
         }
     }
 
-    public N get(int index) {
+    public HeapNode<E> get(int index) {
         if (index < 0 || index >= this.size) {
             throw new IndexOutOfBoundsException();
         }
         return this.heap[index];
     }
 
-    public N pop() {
-        N minNode = this.heap[0];
+    public HeapNode<E> pop() {
+        HeapNode minNode = this.heap[0];
 
         this.heap[0] = this.heap[--this.size];
         this.heap[this.size] = null;
@@ -88,7 +88,7 @@ public class IndexedBinaryHeap<N extends HeapNode<E>, E> {
         return minNode;
     }
 
-    public void updateElement(N heapNode, E newElement) {
+    public void updateElement(HeapNode<E> heapNode, E newElement) {
         E oldElement = heapNode.getElement();
         heapNode.setElement(newElement);
         int cmp = comparator.compare(oldElement, newElement);
@@ -99,19 +99,19 @@ public class IndexedBinaryHeap<N extends HeapNode<E>, E> {
         }
     }
 
-    public void update(N heapNode) {
+    public void update(HeapNode<E> heapNode) {
         this.siftUp(heapNode.getIndex());
         this.siftDown(heapNode.getIndex());
     }
 
     private void siftUp(int index) {
-        N heapNode = this.heap[index];
+        HeapNode<E> heapNode = this.heap[index];
         E element = heapNode.getElement();
 
         int parentIdx;
         for (; index > 0; index = parentIdx) {
             parentIdx = (index - 1) >> 1;
-            N parentNode = this.heap[parentIdx];
+            HeapNode<E> parentNode = this.heap[parentIdx];
 
             if (comparator.compare(element, parentNode.getElement()) >= 0) {
                 break;
@@ -126,7 +126,7 @@ public class IndexedBinaryHeap<N extends HeapNode<E>, E> {
     }
 
     private void siftDown(int index) {
-        N heapNode = this.heap[index];
+        HeapNode<E> heapNode = this.heap[index];
         E element = heapNode.getElement();
 
         while (true) {
@@ -137,14 +137,14 @@ public class IndexedBinaryHeap<N extends HeapNode<E>, E> {
                 break;
             }
 
-            N leftNode = this.heap[leftChildIdx];
+            HeapNode<E> leftNode = this.heap[leftChildIdx];
             E leftElement = leftNode.getElement();
 
-            N rightNode;
+            HeapNode<E> rightNode;
             E rightElement;
 
 
-            N childNode = leftNode;
+            HeapNode<E> childNode = leftNode;
             E childElement = leftElement;
             int childIdx = leftChildIdx;
 

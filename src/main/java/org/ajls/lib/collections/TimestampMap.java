@@ -12,7 +12,7 @@ public class TimestampMap<K> {
     private final HeapNode<TimestampMap<K>> timestampMapHeapNode = new HeapNode<>(this);
 
     public TimestampMap() {
-        LibScheduler.getTimestampMapHeap().insert(timestampMapHeapNode);
+        LibScheduler.getTimestampMapHeap().insert(timestampMapHeapNode.widen());
         LibScheduler.registerTimestampMap(this);
     }
 
