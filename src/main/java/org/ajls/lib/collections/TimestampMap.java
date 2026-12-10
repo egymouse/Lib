@@ -4,6 +4,7 @@ import org.ajls.lib.queue.*;
 import org.ajls.lib.scheduler.LibScheduler;
 import org.ajls.lib.scheduler.LibTask;
 import org.bukkit.Bukkit;
+import org.bukkit.entity.Player;
 
 import java.util.HashMap;
 
@@ -95,7 +96,12 @@ public class TimestampMap<K> implements LibTask {
             }
             heap.pop();
             popped = true;
-            map.remove(node.getKey());
+            K key = node.getKey();
+            map.remove(key);
+            if (key instanceof Runnable) {
+                Runnable runnable = (Runnable) key;
+                runnable.run();
+            }
         }
 
     }
