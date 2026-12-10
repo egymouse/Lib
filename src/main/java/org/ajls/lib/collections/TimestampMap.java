@@ -1,19 +1,20 @@
 package org.ajls.lib.collections;
 
+import org.ajls.lib.compare.IntComparable;
 import org.ajls.lib.queue.*;
 import org.ajls.lib.scheduler.LibScheduler;
+import org.ajls.lib.scheduler.LibTask;
 import org.bukkit.Bukkit;
 
 import java.util.HashMap;
 
-public class TimestampMap<K> {
+public class TimestampMap<K> implements LibTask {
     public HashMap<K, KeyedIntHeapNode<K>> map = new HashMap<>();
     private final IndexedIntBinaryHeap heap = new IndexedIntBinaryHeap();
     private final HeapNode<TimestampMap<K>> timestampMapHeapNode = new HeapNode<>(this);
 
     public TimestampMap() {
         LibScheduler.getTimestampMapHeap().insert(timestampMapHeapNode.widen());
-        LibScheduler.registerTimestampMap(this);
     }
 
     public void remove(K key) {
@@ -92,5 +93,13 @@ public class TimestampMap<K> {
             LibScheduler.getTimestampMapHeap().update(timestampMapHeapNode.widen());
         }
         return popped;
+    }
+
+    @Override
+    public int getIntValue() {
+        if (heap.isEmpty()) {
+            return Integer.MAX_VALUE;
+        }
+        return heap.get(0).getValue();
     }
 }
