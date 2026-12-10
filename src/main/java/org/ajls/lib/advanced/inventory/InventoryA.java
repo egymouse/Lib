@@ -1,10 +1,7 @@
 package org.ajls.lib.advanced.inventory;
 
-import net.minecraft.world.Container;
 import org.ajls.lib.Lib;
 import org.ajls.lib.advanced.HaxhMap;
-import org.bukkit.craftbukkit.inventory.CraftInventory;
-import org.bukkit.craftbukkit.inventory.CraftInventoryCustom;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.Inventory;
