@@ -13,7 +13,7 @@ public class TimestampMap<K> implements LibTask {
     private final HeapNode<TimestampMap<K>> timestampMapHeapNode = new HeapNode<>(this);
 
     public TimestampMap() {
-        LibScheduler.getTimestampMapHeap().insert(timestampMapHeapNode.widen());
+        LibScheduler.getLibTaskHeap().insert(timestampMapHeapNode.widen());
     }
 
     public void remove(K key) {
@@ -22,7 +22,7 @@ public class TimestampMap<K> implements LibTask {
             int index = node.getIndex();
             heap.remove(index);
             if (index == 0) {
-                LibScheduler.getTimestampMapHeap().update(timestampMapHeapNode.widen());
+                LibScheduler.getLibTaskHeap().update(timestampMapHeapNode.widen());
             }
         }
     }
@@ -45,7 +45,7 @@ public class TimestampMap<K> implements LibTask {
                 heap.updateElement(node, currentTick+offset);
             }
 
-            LibScheduler.getTimestampMapHeap().update(timestampMapHeapNode.widen());
+            LibScheduler.getLibTaskHeap().update(timestampMapHeapNode.widen());
         }
     }
 
@@ -84,7 +84,7 @@ public class TimestampMap<K> implements LibTask {
     }
 
     @Override
-    public void tick() {
+    public void run() {
         int currentTick = Bukkit.getCurrentTick();
         boolean popped = false;
         while (!heap.isEmpty()) {
