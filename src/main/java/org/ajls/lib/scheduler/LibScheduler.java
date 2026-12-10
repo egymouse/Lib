@@ -16,8 +16,8 @@ public class LibScheduler {
             new Comparator<LibTask>() {
                 @Override
                 public int compare(LibTask o1, LibTask o2) {
-                    int left = o1.getIntValue();
-                    int right = o2.getIntValue();
+                    int left = o1.getTimestamp();
+                    int right = o2.getTimestamp();
                     return Integer.compare(left, right);
                 }
             }
@@ -32,11 +32,19 @@ public class LibScheduler {
 
     public static void tick() {
         while (!TIMESTAMP_MAP_HEAP.isEmpty()) {
-            LibTask timestampMap = TIMESTAMP_MAP_HEAP.get(0).getElement();
-            if (!timestampMap.tick()) {
-                break;
+            HeapNode<LibTask> libTaskHeapNode = TIMESTAMP_MAP_HEAP.get(0);
+            LibTask libTask = libTaskHeapNode.getElement();
+            libTask.tick();
+            if (libTaskHeapNode.getIndex() >= 0) {
+                TIMESTAMP_MAP_HEAP.update(libTaskHeapNode);
             }
+
         }
     }
+
+
+//    public static void cancelTask(LibTask libTask) {
+//        TIMESTAMP_MAP_HEAP.remove();
+//    }
 
 }

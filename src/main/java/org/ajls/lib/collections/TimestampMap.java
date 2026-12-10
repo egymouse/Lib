@@ -1,6 +1,5 @@
 package org.ajls.lib.collections;
 
-import org.ajls.lib.compare.IntComparable;
 import org.ajls.lib.queue.*;
 import org.ajls.lib.scheduler.LibScheduler;
 import org.ajls.lib.scheduler.LibTask;
@@ -76,7 +75,16 @@ public class TimestampMap<K> implements LibTask {
         return map.containsKey(key);
     }
 
-    public boolean tick() {
+    @Override
+    public int getTimestamp() {
+        if (heap.isEmpty()) {
+            return Integer.MAX_VALUE;
+        }
+        return heap.get(0).getValue();
+    }
+
+    @Override
+    public void tick() {
         int currentTick = Bukkit.getCurrentTick();
         boolean popped = false;
         while (!heap.isEmpty()) {
@@ -89,17 +97,7 @@ public class TimestampMap<K> implements LibTask {
             popped = true;
             map.remove(node.getKey());
         }
-        if (popped) {
-            LibScheduler.getTimestampMapHeap().update(timestampMapHeapNode.widen());
-        }
-        return popped;
+
     }
 
-    @Override
-    public int getIntValue() {
-        if (heap.isEmpty()) {
-            return Integer.MAX_VALUE;
-        }
-        return heap.get(0).getValue();
-    }
 }

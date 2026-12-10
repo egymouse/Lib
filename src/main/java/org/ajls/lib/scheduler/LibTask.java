@@ -1,7 +1,8 @@
 package org.ajls.lib.scheduler;
 
-import org.ajls.lib.compare.IntComparable;
-import org.ajls.lib.tick.Tickable;
 
-public interface LibTask extends IntComparable, Tickable {
+public interface LibTask {
+    public int getTimestamp();
+
+    public void tick();
 }
