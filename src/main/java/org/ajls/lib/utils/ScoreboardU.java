@@ -15,9 +15,15 @@ public class ScoreboardU {
     public static Objective createScoreboard(String name) {
         return createScoreboard(name, false);
     }
+    public static Objective createScoreboard(String name, String criteria) {
+        return createScoreboard(name, criteria, false);
+    }
     public static Objective createScoreboard(String name, boolean forced) {//@Nullable String type, @Nullable String displayname
+        return createScoreboard(name, "dummy", forced);
+    }
+    public static Objective createScoreboard(String name, String criteria, boolean forced) {
         Scoreboard scoreboard = Bukkit.getScoreboardManager().getMainScoreboard();
-        Objective currentObjective = scoreboard.getObjective(name);
+        Objective currentObjective = getObjective(name);
         boolean create = true;
         if (currentObjective != null) {
             if (forced) {
@@ -28,26 +34,12 @@ public class ScoreboardU {
             }
         }
         if (create) {
-            Objective objective = scoreboard.registerNewObjective(name, "dummy");
+            Objective objective = scoreboard.registerNewObjective(name, criteria);
             return objective;
         }
         else {
             return currentObjective;
         }
-//        if (currentObjective == null) {
-//            ScoreboardManager manager = Bukkit.getScoreboardManager();
-//            Scoreboard board = manager.getMainScoreboard();
-//            Objective objective = board.registerNewObjective(name, "dummy");
-//            return objective;
-//        }
-//        else {
-//            if (forced) {
-//                currentObjective.unregister();
-//                Objective objective = scoreboard.registerNewObjective(name, "dummy");
-//                return objective;
-//            }
-//        }
-//        return null;
     }
 
     public static boolean tryCreateScoreboard(String name) {//@Nullable String type, @Nullable String displayname
@@ -61,31 +53,27 @@ public class ScoreboardU {
     }
 
 
+    @Deprecated
     public static Objective getScoreboard(String name){
-        //get the scoreboard of this name
-        Objective objective = Bukkit.getScoreboardManager().getMainScoreboard().getObjective(name);
-        return objective;
+        return getObjective(name);
     }
 
     public static Objective getObjective(String name){
-        //get the scoreboard of this name
+        if (name == null) {return null;}
         Objective objective = Bukkit.getScoreboardManager().getMainScoreboard().getObjective(name);
         return objective;
     }
 
-    public static void setDisplaySlot(String objective, DisplaySlot slot) {
-        ScoreboardManager manager = Bukkit.getScoreboardManager();
-        Scoreboard board = manager.getMainScoreboard();
-        Objective objective1 = board.getObjective(objective);
-        if (objective1 == null) return;
-        objective1.setDisplaySlot(slot);
+    public static void setDisplaySlot(String objectiveName, DisplaySlot slot) {
+        Objective objective = getObjective(objectiveName);
+        if (objective == null) return;
+        objective.setDisplaySlot(slot);
+        DisplaySlot displaySlot = objective.getDisplaySlot();
     }
-    public static void setDisplayName(String objective, String name) {
-        ScoreboardManager manager = Bukkit.getScoreboardManager();
-        Scoreboard board = manager.getMainScoreboard();
-        Objective objective1 = board.getObjective(objective);
-        if (objective1 == null) return;
-        objective1.setDisplayName(name);
+    public static void setDisplayName(String objectiveName, String displayName) {
+        Objective objective = getObjective(objectiveName);
+        if (objective == null) return;
+        objective.setDisplayName(displayName);
     }
 
     public static boolean isScoreSet(Player player, String name, boolean noObjectiveReturn){  //hasScore
