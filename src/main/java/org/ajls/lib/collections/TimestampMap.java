@@ -9,7 +9,7 @@ import org.bukkit.entity.Player;
 import java.util.HashMap;
 
 public class TimestampMap<K> implements LibTask {
-    public HashMap<K, KeyedIntHeapNode<K>> map = new HashMap<>();
+    public HashMap<K, KeyedRunnableIntHeapNode<K>> map = new HashMap<>();
     private final IndexedIntBinaryHeap heap = new IndexedIntBinaryHeap();
     private final HeapNode<TimestampMap<K>> timestampMapHeapNode = new HeapNode<>(this);
 
@@ -18,7 +18,7 @@ public class TimestampMap<K> implements LibTask {
     }
 
     public void remove(K key) {
-        KeyedIntHeapNode<K> node = map.remove(key);
+        KeyedRunnableIntHeapNode<K> node = map.remove(key);
         if (node != null) {
             int index = node.getIndex();
             heap.remove(index);
@@ -28,6 +28,9 @@ public class TimestampMap<K> implements LibTask {
         }
     }
     public void set(K key, int offset) {
+        set(key, offset, null);
+    }
+    public void set(K key, int offset, Runnable runnable) {
         if (offset < 0) {
             throw new IllegalArgumentException();
         }
@@ -36,9 +39,9 @@ public class TimestampMap<K> implements LibTask {
         }
         else {
             int currentTick = Bukkit.getCurrentTick();
-            KeyedIntHeapNode<K> node = map.get(key);
+            KeyedRunnableIntHeapNode<K> node = map.get(key);
             if (node == null) {
-                node = new KeyedIntHeapNode<>(key, currentTick + offset);
+                node = new KeyedRunnableIntHeapNode<>(key, currentTick + offset, runnable);
                 heap.insert(node);
                 map.put(key, node);
             }
@@ -51,6 +54,9 @@ public class TimestampMap<K> implements LibTask {
     }
 
     public void put(K key, int offset) {
+        put(key, offset, null);
+    }
+    public void put(K key, int offset, Runnable runnable) {
         if (offset < 0) {
             throw new IllegalArgumentException();
         }
@@ -59,9 +65,9 @@ public class TimestampMap<K> implements LibTask {
         }
         else {
             int currentTick = Bukkit.getCurrentTick();
-            KeyedIntHeapNode<K> node = map.get(key);
+            KeyedRunnableIntHeapNode<K> node = map.get(key);
             if (node == null || node.getValue() < offset) {
-                set(key, offset);
+                set(key, offset, runnable);
             }
         }
 
@@ -89,7 +95,7 @@ public class TimestampMap<K> implements LibTask {
         int currentTick = Bukkit.getCurrentTick();
         boolean popped = false;
         while (!heap.isEmpty()) {
-            KeyedIntHeapNode<K> node = (KeyedIntHeapNode<K>) heap.get(0);
+            KeyedRunnableIntHeapNode<K> node = (KeyedRunnableIntHeapNode<K>) heap.get(0);
             int timestamp = node.getValue();
             if (timestamp > currentTick) {
                 break;
@@ -101,6 +107,9 @@ public class TimestampMap<K> implements LibTask {
             if (key instanceof Runnable) {
                 Runnable runnable = (Runnable) key;
                 runnable.run();
+            }
+            if (node.getRunnable() != null) {
+                node.getRunnable().run();
             }
         }
 
