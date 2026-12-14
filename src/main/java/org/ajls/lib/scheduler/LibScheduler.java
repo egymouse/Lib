@@ -20,8 +20,14 @@ public class LibScheduler {
     //todo 维护一个堆的堆很麻烦 尤其是内部堆tick的时候你怎么知道这个堆是否注册，如果注册是否更新了顶部元素
 
 
-    public static IndexedBinaryHeap<LibTask> getLibTaskHeap() {
+    public static IndexedBinaryHeap<LibTask>  getLibTaskHeap() {
         return LibTaskHeap;
+    }
+
+
+    public static void registerTask(LibTask libTask) {
+        HeapNode<LibTask> heapNode = new HeapNode<>(libTask);
+        LibTaskHeap.insert(heapNode);
     }
 
 

@@ -48,7 +48,7 @@ public class NestedMap<K1, K2, V> {
         return inner != null && inner.containsKey(k2);
     }
 
-    public boolean containsKey1(K1 k1) {
+    public boolean containsKey(K1 k1) {
         return outer.containsKey(k1);
     }
 
