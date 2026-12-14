@@ -30,7 +30,7 @@ public class TimestampMap<K> implements LibTask {
     public void set(K key, int offset) {
         set(key, offset, null);
     }
-    public void set(K key, int offset, Runnable runnable) {
+    public void set(K key, int offset, KeyedRunnableIntHeapNodeRunnable<K> runnable) {
         if (offset < 0) {
             throw new IllegalArgumentException();
         }
@@ -56,7 +56,7 @@ public class TimestampMap<K> implements LibTask {
     public void put(K key, int offset) {
         put(key, offset, null);
     }
-    public void put(K key, int offset, Runnable runnable) {
+    public void put(K key, int offset, KeyedRunnableIntHeapNodeRunnable<K> runnable) {
         if (offset < 0) {
             throw new IllegalArgumentException();
         }
@@ -66,7 +66,7 @@ public class TimestampMap<K> implements LibTask {
         else {
             int currentTick = Bukkit.getCurrentTick();
             KeyedRunnableIntHeapNode<K> node = map.get(key);
-            if (node == null || node.getValue() < offset) {
+            if (node == null || node.getValue() < currentTick + offset) {
                 set(key, offset, runnable);
             }
         }
@@ -109,7 +109,7 @@ public class TimestampMap<K> implements LibTask {
                 runnable.run();
             }
             if (node.getRunnable() != null) {
-                node.getRunnable().run();
+                node.getRunnable().run(node);
             }
         }
 
