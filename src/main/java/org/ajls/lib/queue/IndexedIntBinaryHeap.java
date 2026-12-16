@@ -13,16 +13,16 @@ public class IndexedIntBinaryHeap {
 
 
 
-    private IntHeapNode[] heap = new IntHeapNode[128]; // CraftBukkit - reduce default size
+    private IndexedIntI[] heap = new IndexedIntI[128]; // CraftBukkit - reduce default size
     private int size;
 
 
-    public IntHeapNode insert(IntHeapNode heapNode) {
+    public IndexedIntI insert(IndexedIntI heapNode) {
         if (heapNode.getIndex() >= 0) {
             throw new IllegalStateException("OW KNOWS!");
         } else {
             if (this.size == this.heap.length) {
-                IntHeapNode[] newHeap = new IntHeapNode[this.size << 1];
+                IndexedIntI[] newHeap = new IndexedIntI[this.size << 1];
                 System.arraycopy(this.heap, 0, newHeap, 0, this.size);
                 this.heap = newHeap;
             }
@@ -39,18 +39,18 @@ public class IndexedIntBinaryHeap {
             throw new IndexOutOfBoundsException();
         }
 
-        IntHeapNode removed = this.heap[index];
+        IndexedIntI removed = this.heap[index];
 
         if (index == this.size - 1) {
             this.heap[--this.size] = null;
         }
         else {
-            IntHeapNode last = this.heap[--this.size];
+            IndexedIntI last = this.heap[--this.size];
             this.heap[this.size] = null;
 
             this.heap[index] = last;
             last.setIndex(index);
-            if (removed.getValue() >= last.getValue()) {
+            if (removed.getInt() >= last.getInt()) {
                 siftUp(index);
             }
             else {
@@ -67,18 +67,18 @@ public class IndexedIntBinaryHeap {
         }
     }
 
-    public IntHeapNode get(int index) {
+    public IndexedIntI get(int index) {
         if (index < 0 || index >= this.size) {
             throw new IndexOutOfBoundsException();
         }
         return this.heap[index];
     }
 
-    public IntHeapNode pop() {
+    public IndexedIntI pop() {
         if (this.size == 0) {
             throw new NoSuchElementException();
         }
-        IntHeapNode minNode = this.heap[0];
+        IndexedIntI minNode = this.heap[0];
 
         this.heap[0] = this.heap[--this.size];
         this.heap[this.size] = null;
@@ -90,9 +90,9 @@ public class IndexedIntBinaryHeap {
         return minNode;
     }
 
-    public void updateElement(IntHeapNode heapNode, int newValue) {
-        int oldValue = heapNode.getValue();
-        heapNode.setValue(newValue);
+    public void updateElement(IndexedIntI heapNode, int newValue) {
+        int oldValue = heapNode.getInt();
+        heapNode.setInt(newValue);
         if (oldValue >= newValue) {
             this.siftUp(heapNode.getIndex());
         } else {
@@ -101,15 +101,15 @@ public class IndexedIntBinaryHeap {
     }
 
     private void siftUp(int index) {
-        IntHeapNode heapNode = this.heap[index];
-        int element = heapNode.getValue();
+        IndexedIntI heapNode = this.heap[index];
+        int element = heapNode.getInt();
 
         int parentIdx;
         for (; index > 0; index = parentIdx) {
             parentIdx = (index - 1) >> 1;
-            IntHeapNode parentNode = this.heap[parentIdx];
+            IndexedIntI parentNode = this.heap[parentIdx];
 
-            if (element >= parentNode.getValue()) {
+            if (element >= parentNode.getInt()) {
                 break;
             }
 
@@ -122,8 +122,8 @@ public class IndexedIntBinaryHeap {
     }
 
     private void siftDown(int index) {
-        IntHeapNode heapNode = this.heap[index];
-        int value = heapNode.getValue();
+        IndexedIntI heapNode = this.heap[index];
+        int value = heapNode.getInt();
 
         while (true) {
             int leftChildIdx = 1 + (index << 1);
@@ -133,21 +133,21 @@ public class IndexedIntBinaryHeap {
                 break;
             }
 
-            IntHeapNode leftNode = this.heap[leftChildIdx];
-            int leftValue = leftNode.getValue();
+            IndexedIntI leftNode = this.heap[leftChildIdx];
+            int leftValue = leftNode.getInt();
 
-            IntHeapNode rightNode;
+            IndexedIntI rightNode;
             int rightValue;
 
 
-            IntHeapNode childNode = leftNode;
+            IndexedIntI childNode = leftNode;
             int childValue = leftValue;
             int childIdx = leftChildIdx;
 
 
             if (rightChildIdx < this.size) {
                 rightNode = this.heap[rightChildIdx];
-                rightValue = rightNode.getValue();
+                rightValue = rightNode.getInt();
                 if (leftValue >= rightValue) {
                     childNode = rightNode;
                     childValue = rightValue;

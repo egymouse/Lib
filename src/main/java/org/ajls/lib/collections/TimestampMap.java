@@ -1,15 +1,15 @@
 package org.ajls.lib.collections;
 
 import org.ajls.lib.queue.*;
+import org.ajls.lib.scheduler.KeyedMergedLibTask;
 import org.ajls.lib.scheduler.LibScheduler;
 import org.ajls.lib.scheduler.LibTask;
 import org.bukkit.Bukkit;
-import org.bukkit.entity.Player;
 
 import java.util.HashMap;
 
 public class TimestampMap<K> implements LibTask {
-    public HashMap<K, KeyedRunnableIntHeapNode<K>> map = new HashMap<>();
+    public HashMap<K, KeyedMergedLibTask<K>> map = new HashMap<>();
     private final IndexedIntBinaryHeap heap = new IndexedIntBinaryHeap();
     private final HeapNode<TimestampMap<K>> timestampMapHeapNode = new HeapNode<>(this);
 
@@ -22,10 +22,10 @@ public class TimestampMap<K> implements LibTask {
         if (!map.containsKey(key)) {
             return -1;
         }
-        return map.get(key).getValue();
+        return map.get(key).getInt();
     }
     public void remove(K key) {
-        KeyedRunnableIntHeapNode<K> node = map.remove(key);
+        KeyedMergedLibTask<K> node = map.remove(key);
         if (node != null) {
             int index = node.getIndex();
             heap.remove(index);
@@ -37,7 +37,7 @@ public class TimestampMap<K> implements LibTask {
     public void set(K key, int offset) {
         set(key, offset, null);
     }
-    public void set(K key, int offset, KeyedRunnableIntHeapNodeRunnable<K> runnable) {
+    public void set(K key, int offset, KeyedMergedLibTask<K> runnable) {
         if (offset < 0) {
             throw new IllegalArgumentException();
         }
@@ -46,11 +46,12 @@ public class TimestampMap<K> implements LibTask {
         }
         else {
             int currentTick = Bukkit.getCurrentTick();
-            KeyedRunnableIntHeapNode<K> node = map.get(key);
+            KeyedMergedLibTask<K> node = map.get(key);
             if (node == null) {
-                node = new KeyedRunnableIntHeapNode<>(key, currentTick + offset, runnable);
-                heap.insert(node);
-                map.put(key, node);
+                runnable.setKey(key);
+                runnable.setInt(currentTick+offset);
+                heap.insert(runnable);
+                map.put(key, runnable);
             }
             else {
                 heap.updateElement(node, currentTick+offset);
@@ -63,7 +64,7 @@ public class TimestampMap<K> implements LibTask {
     public void put(K key, int offset) {
         put(key, offset, null);
     }
-    public void put(K key, int offset, KeyedRunnableIntHeapNodeRunnable<K> runnable) {
+    public void put(K key, int offset, KeyedMergedLibTask<K> runnable) {
         if (offset < 0) {
             throw new IllegalArgumentException();
         }
@@ -72,8 +73,8 @@ public class TimestampMap<K> implements LibTask {
         }
         else {
             int currentTick = Bukkit.getCurrentTick();
-            KeyedRunnableIntHeapNode<K> node = map.get(key);
-            if (node == null || node.getValue() < currentTick + offset) {
+            KeyedMergedLibTask<K> node = map.get(key);
+            if (node == null || node.getInt() < currentTick + offset) {
                 set(key, offset, runnable);
             }
         }
@@ -94,7 +95,7 @@ public class TimestampMap<K> implements LibTask {
         if (heap.isEmpty()) {
             return Integer.MAX_VALUE;
         }
-        return heap.get(0).getValue();
+        return heap.get(0).getInt();
     }
 
     @Override
@@ -102,8 +103,8 @@ public class TimestampMap<K> implements LibTask {
         int currentTick = Bukkit.getCurrentTick();
         boolean popped = false;
         while (!heap.isEmpty()) {
-            KeyedRunnableIntHeapNode<K> node = (KeyedRunnableIntHeapNode<K>) heap.get(0);
-            int timestamp = node.getValue();
+            KeyedMergedLibTask<K> node = (KeyedMergedLibTask<K>) heap.get(0);
+            int timestamp = node.getInt();
             if (timestamp > currentTick) {
                 break;
             }
@@ -115,9 +116,7 @@ public class TimestampMap<K> implements LibTask {
                 Runnable runnable = (Runnable) key;
                 runnable.run();
             }
-            if (node.getRunnable() != null) {
-                node.getRunnable().run(node);
-            }
+            node.run();
         }
 
     }

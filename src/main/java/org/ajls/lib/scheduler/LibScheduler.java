@@ -25,7 +25,7 @@ public class LibScheduler {
             new Comparator<MergedLibTask>() {
                 @Override
                 public int compare(MergedLibTask o1, MergedLibTask o2) {
-                    return Integer.compare(o1.getTimestamp(), o2.getTimestamp());
+                    return Integer.compare(o1.getInt(), o2.getInt());
                 }
             }
     );
@@ -46,6 +46,10 @@ public class LibScheduler {
 
     public static void registerTask(MergedLibTask mergedLibTask) {
         MergedLibTaskHeap.insert(mergedLibTask);
+    }
+
+    public static void unregisterTask(MergedLibTask mergedLibTask) {
+        MergedLibTaskHeap.remove(mergedLibTask.getIndex());
     }
 
 
@@ -71,7 +75,7 @@ public class LibScheduler {
 
         while (!MergedLibTaskHeap.isEmpty()) {
             MergedLibTask mergedLibTask = MergedLibTaskHeap.get(0);
-            int timestamp = mergedLibTask.getTimestamp();
+            int timestamp = mergedLibTask.getInt();
             if (timestamp <= currentTick) {
                 mergedLibTask.run();
                 if (mergedLibTask.getIndex() >= 0) {
