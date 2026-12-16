@@ -2,6 +2,7 @@ package org.ajls.lib.scheduler;
 
 import org.ajls.lib.queue.HeapNode;
 import org.ajls.lib.queue.IndexedBinaryHeap;
+import org.ajls.lib.queue.MergedLibTaskHeap;
 import org.bukkit.Bukkit;
 
 import java.util.Comparator;
@@ -20,6 +21,19 @@ public class LibScheduler {
     //todo 维护一个堆的堆很麻烦 尤其是内部堆tick的时候你怎么知道这个堆是否注册，如果注册是否更新了顶部元素
 
 
+    private static final MergedLibTaskHeap<MergedLibTask> MergedLibTaskHeap = new MergedLibTaskHeap<>(
+            new Comparator<MergedLibTask>() {
+                @Override
+                public int compare(MergedLibTask o1, MergedLibTask o2) {
+                    return Integer.compare(o1.getTimestamp(), o2.getTimestamp());
+                }
+            }
+    );
+
+    public static MergedLibTaskHeap<MergedLibTask> getMergedLibTaskHeap() {
+        return MergedLibTaskHeap;
+    }
+
     public static IndexedBinaryHeap<LibTask>  getLibTaskHeap() {
         return LibTaskHeap;
     }
@@ -28,6 +42,10 @@ public class LibScheduler {
     public static void registerTask(LibTask libTask) {
         HeapNode<LibTask> heapNode = new HeapNode<>(libTask);
         LibTaskHeap.insert(heapNode);
+    }
+
+    public static void registerTask(MergedLibTask mergedLibTask) {
+        MergedLibTaskHeap.insert(mergedLibTask);
     }
 
 
@@ -49,6 +67,20 @@ public class LibScheduler {
 
 
 
+        }
+
+        while (!MergedLibTaskHeap.isEmpty()) {
+            MergedLibTask mergedLibTask = MergedLibTaskHeap.get(0);
+            int timestamp = mergedLibTask.getTimestamp();
+            if (timestamp <= currentTick) {
+                mergedLibTask.run();
+                if (mergedLibTask.getIndex() >= 0) {
+                    MergedLibTaskHeap.update(mergedLibTask);
+                }
+            }
+            else {
+                break;
+            }
         }
     }
 
