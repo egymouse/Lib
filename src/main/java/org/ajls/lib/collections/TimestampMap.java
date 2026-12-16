@@ -17,6 +17,13 @@ public class TimestampMap<K> implements LibTask {
         LibScheduler.getLibTaskHeap().insert(timestampMapHeapNode.widen());
     }
 
+
+    public int getTimestamp(K key) {
+        if (!map.containsKey(key)) {
+            return -1;
+        }
+        return map.get(key).getValue();
+    }
     public void remove(K key) {
         KeyedRunnableIntHeapNode<K> node = map.remove(key);
         if (node != null) {
