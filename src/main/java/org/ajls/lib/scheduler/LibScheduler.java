@@ -48,6 +48,11 @@ public class LibScheduler {
         MergedLibTaskHeap.insert(mergedLibTask);
     }
 
+    public static void updateTask(MergedLibTask mergedLibTask, int timestamp) {
+        mergedLibTask.setIndex(timestamp);
+        MergedLibTaskHeap.update(mergedLibTask);
+    }
+
     public static void unregisterTask(MergedLibTask mergedLibTask) {
         MergedLibTaskHeap.remove(mergedLibTask.getIndex());
     }
