@@ -17,7 +17,7 @@ public class MergedLibTaskHeap<E extends MergedLibTask> {
 
 
 
-    private E[] heap = (E[]) new Object[128]; // CraftBukkit - reduce default size
+    private E[] heap = (E[]) new MergedLibTask[128]; // CraftBukkit - reduce default size
     private int size;
 
 
@@ -26,7 +26,7 @@ public class MergedLibTaskHeap<E extends MergedLibTask> {
             throw new IllegalStateException("OW KNOWS!");
         } else {
             if (this.size == this.heap.length) {
-                E[] newHeap = (E[]) new Object[this.size << 1];
+                E[] newHeap = (E[]) new MergedLibTask[this.size << 1];
                 System.arraycopy(this.heap, 0, newHeap, 0, this.size);
                 this.heap = newHeap;
             }

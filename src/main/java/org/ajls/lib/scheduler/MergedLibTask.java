@@ -7,7 +7,7 @@ import org.checkerframework.checker.units.qual.K;
 
 public class MergedLibTask implements IndexedIntI {
     int timestamp;
-    int index;
+    int index = -1;
 
     @Override
     public int getInt() {

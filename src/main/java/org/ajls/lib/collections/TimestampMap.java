@@ -35,7 +35,7 @@ public class TimestampMap<K> implements LibTask {
         }
     }
     public void set(K key, int offset) {
-        set(key, offset, null);
+        set(key, offset, new KeyedMergedLibTask<>());
     }
     public void set(K key, int offset, KeyedMergedLibTask<K> runnable) {
         if (offset < 0) {
@@ -62,7 +62,7 @@ public class TimestampMap<K> implements LibTask {
     }
 
     public void put(K key, int offset) {
-        put(key, offset, null);
+        put(key, offset, new KeyedMergedLibTask<>());
     }
     public void put(K key, int offset, KeyedMergedLibTask<K> runnable) {
         if (offset < 0) {
