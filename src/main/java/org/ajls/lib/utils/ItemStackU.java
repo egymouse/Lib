@@ -151,14 +151,14 @@ public class ItemStackU {
         );
 
         // Apply the new modifier to the item
-        meta.addAttributeModifier(Attribute.GENERIC_ATTACK_DAMAGE, attackDamageModifier);  //GENERIC_ATTACK_DAMAGE
+        meta.addAttributeModifier(Attribute.ATTACK_DAMAGE, attackDamageModifier);  //GENERIC_ATTACK_DAMAGE
         itemStack.setItemMeta(meta);
         return itemStack;
     }
 
     public static ItemStack setAttributePlayerBlockRange(ItemStack itemStack, int amountPts) {
         ItemMeta itemMeta = itemStack.getItemMeta();
-        itemMeta.addAttributeModifier(Attribute.PLAYER_BLOCK_INTERACTION_RANGE, new AttributeModifier("generic.playerBlockRange", amountPts, AttributeModifier.Operation.ADD_NUMBER));  //PLAYER_BLOCK_INTERACTION_RANGE
+        itemMeta.addAttributeModifier(Attribute.BLOCK_INTERACTION_RANGE, new AttributeModifier("generic.playerBlockRange", amountPts, AttributeModifier.Operation.ADD_NUMBER));  //PLAYER_BLOCK_INTERACTION_RANGE
         itemStack.setItemMeta(itemMeta);
         return itemStack;
     }
@@ -179,7 +179,7 @@ public class ItemStackU {
         );
 
         // 3. 为实体交互距离属性添加修饰符
-        itemMeta.addAttributeModifier(Attribute.PLAYER_ENTITY_INTERACTION_RANGE, modifier);
+        itemMeta.addAttributeModifier(Attribute.ENTITY_INTERACTION_RANGE, modifier);
 
         itemStack.setItemMeta(itemMeta);
         return itemStack;
