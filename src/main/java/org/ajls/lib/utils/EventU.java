@@ -24,20 +24,10 @@ public class EventU {
             UUID livingEntityUUID = livingEntity.getUniqueId();
             double livingEntityHealthBefore = livingEntity.getHealth();
             if (finalDamage <= 0) return livingEntityHealthBefore;
-
-            double livingEntityAbsorptionBefore = livingEntity.getAbsorptionAmount();
-            double livingEntityAbsorptionAfter;
             double livingEntityHealthAfter;// = livingEntity.getHealth() - finalDamage;
-            if (livingEntityAbsorptionBefore >= finalDamage) {
-                livingEntityAbsorptionAfter = livingEntityAbsorptionBefore - finalDamage;
-                return livingEntityHealthBefore;
-            }
-            else {
-                livingEntityAbsorptionAfter = 0;
-                livingEntityHealthAfter = livingEntityHealthBefore + livingEntityAbsorptionBefore - finalDamage;
-                if (livingEntityHealthAfter <= 0) return 0;
-                return livingEntityHealthAfter;
-            }
+            livingEntityHealthAfter = livingEntityHealthBefore  - finalDamage;
+            if (livingEntityHealthAfter <= 0) return 0;
+            return livingEntityHealthAfter;
 
 //            return livingEntityHealthAfter;
         }
@@ -54,23 +44,16 @@ public class EventU {
         if (entity instanceof LivingEntity) {
             LivingEntity livingEntity = (LivingEntity) entity;
 
-            if (LivingEntityU.isInIFrame(livingEntity)) {
-                finalDamage -= livingEntity.getLastDamage();
-                //finalDamage -= CombatO.player_lastAttackedDamage.get(livingEntityUUID);
-            }
-
             if (finalDamage <= 0) return 0;
 
             UUID livingEntityUUID = livingEntity.getUniqueId();
             double livingEntityHealthBefore = livingEntity.getHealth();
 
-            double livingEntityAbsorptionBefore = livingEntity.getAbsorptionAmount();
-            double livingEntityHPBefore = livingEntityHealthBefore + livingEntityAbsorptionBefore;
-            if (livingEntityHPBefore >= finalDamage) {
+            if (livingEntityHealthBefore >= finalDamage) {
                 return finalDamage;
             }
             else {
-                return livingEntityHPBefore;
+                return livingEntityHealthBefore;
             }
 //            finalDamage -= livingEntityAbsorptionBefore;
 //            finalDamage -= livingEntityHealthBefore;
