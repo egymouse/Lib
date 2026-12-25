@@ -3,6 +3,7 @@ package org.ajls.lib.collection;
 import java.util.Arrays;
 
 public class HandleStore<T> {
+    //todo 加一个遍历句柄和数据的功能 https://chat.deepseek.com/a/chat/s/002063fd-cd6d-450c-a775-aaa8477996c3
     private Object[] data;
     private boolean[] free; // true 表示该位置空闲
     private int[] nextFree; // 空闲链表
