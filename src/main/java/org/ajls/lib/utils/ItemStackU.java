@@ -140,6 +140,8 @@ public class ItemStackU {
     }
 
     public static ItemStack setAttributeAttackDamage(ItemStack itemStack, int amountPts) {
+        //todo 为什么用了randomUUID还是会覆盖原版的attribute? 甚至连attackSpeed都覆盖了
+        //todo 如何让客户端显示绿色的伤害数而不是+多少伤害
         ItemMeta meta = itemStack.getItemMeta();
 //        meta.addAttributeModifier(Attribute.GENERIC_ATTACK_DAMAGE, new AttributeModifier("generic.attackDamage", amountPts, AttributeModifier.Operation.ADD_NUMBER));
         AttributeModifier attackDamageModifier = new AttributeModifier(

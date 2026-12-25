@@ -1,4 +1,4 @@
-package org.ajls.lib.collections;
+package org.ajls.lib.collection;
 
 import java.util.Map;
 import java.util.Set;

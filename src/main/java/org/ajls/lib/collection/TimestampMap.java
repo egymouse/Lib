@@ -1,4 +1,4 @@
-package org.ajls.lib.collections;
+package org.ajls.lib.collection;
 
 import org.ajls.lib.queue.*;
 import org.ajls.lib.scheduler.KeyedMergedLibTask;
