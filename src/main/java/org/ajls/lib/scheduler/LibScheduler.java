@@ -49,7 +49,7 @@ public class LibScheduler {
     }
 
     public static void updateTask(MergedLibTask mergedLibTask, int timestamp) {
-        mergedLibTask.setIndex(timestamp);
+        mergedLibTask.setInt(timestamp);
         MergedLibTaskHeap.update(mergedLibTask);
     }
 
