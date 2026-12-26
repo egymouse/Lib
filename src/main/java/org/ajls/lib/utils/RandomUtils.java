@@ -30,6 +30,11 @@ public class RandomUtils {
         return result;
     }
 
+
+    public static Random getRandom(){
+        return random;
+    }
+
     public static int random(int min , int max){
         return random(min, max, false);
     }

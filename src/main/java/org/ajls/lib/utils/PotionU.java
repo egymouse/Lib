@@ -2,7 +2,9 @@ package org.ajls.lib.utils;
 
 import org.bukkit.Color;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.PotionMeta;
+import org.bukkit.potion.PotionType;
 
 public class PotionU {
     public static int getDuration(ItemStack itemStack, int index) {
@@ -70,6 +72,15 @@ public class PotionU {
             }
         }
         return itemStack;
+    }
+
+    public static ItemStack setBasePotionTye(ItemStack itemstack, PotionType potionType) {
+        ItemMeta meta = itemstack.getItemMeta();
+        if (!(meta instanceof PotionMeta)) {return itemstack;}
+        PotionMeta potionMeta = (PotionMeta) meta;
+        potionMeta.setBasePotionType(potionType);
+        itemstack.setItemMeta(potionMeta);
+        return itemstack;
     }
 
 
