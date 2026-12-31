@@ -27,6 +27,8 @@ public class MergedLibNotifyTask extends MergedLibTask{
 
     // 2. 在原方法中调用这个辅助方法
     protected void notifyHeap() {
-        notifyHelper(this.heapToNotify);
+        if (this.heapToNotify != null) {
+            notifyHelper(this.heapToNotify);
+        }
     }
 }

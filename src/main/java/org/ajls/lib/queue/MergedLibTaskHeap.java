@@ -6,7 +6,7 @@ import org.bukkit.Bukkit;
 
 import java.util.Comparator;
 
-public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
+public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibNotifyTask{
 
     private final Comparator<? super E> comparator;
 
@@ -18,7 +18,12 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
         this(new Comparator<MergedLibTask>() {
             @Override
             public int compare(MergedLibTask o1, MergedLibTask o2) {
-                return Integer.compare(o1.getInt(), o2.getInt());
+                int int1 = o1.getInt();
+                int int2 = o2.getInt();
+                if (int1 == int2) return 0;
+                if (int1 == -1) return 1;
+                if (int2 == -1) return -1;
+                return Integer.compare(int1, int2);
             }
         });
     }
@@ -27,7 +32,7 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
     @Override
     public int getInt() {
         if (isEmpty()) {
-            return Integer.MAX_VALUE;
+            return -1;
         }
         return get(0).getInt();
     }
@@ -43,7 +48,7 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
         while (!this.isEmpty()) {
             E mergedLibTask = this.get(0);
             int timestamp = mergedLibTask.getInt();
-            if (timestamp <= currentTick) {
+            if (timestamp <= currentTick && timestamp != -1) {
                 mergedLibTask.run();
                 if (mergedLibTask.getIndex() >= 0) {
                     this.update(mergedLibTask);
@@ -78,6 +83,7 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
             if (heapNode instanceof MergedLibNotifyTask mergedLibNotifyTask) {
                 mergedLibNotifyTask.setHeapToNotify(this);
             }
+            notifyHeap();
             return heapNode;
         }
     }
@@ -91,6 +97,9 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
 
         if (index == this.size - 1) {
             this.heapArray[--this.size] = null;
+            if (index == 0) {
+                notifyHeap();
+            }
         }
         else {
             E last = this.heapArray[--this.size];
@@ -113,6 +122,7 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
         while (this.size > 0) {
             heapArray[--this.size] = null;
         }
+        notifyHeap();
     }
 
     public E get(int index) {
@@ -169,9 +179,14 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
 
         this.heapArray[index] = heapNode;
         heapNode.setIndex(index);
+
+        if (index == 0) {
+            notifyHeap();
+        }
     }
 
     private void siftDown(int index) {
+        int originalIndex = index;
         E heapNode = this.heapArray[index];
 
         while (true) {
@@ -209,6 +224,10 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
 
         this.heapArray[index] = heapNode;
         heapNode.setIndex(index);
+
+        if (originalIndex == 0) {
+            notifyHeap();
+        }
     }
 
     public boolean isEmpty() {
