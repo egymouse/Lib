@@ -106,7 +106,7 @@ public class TimestampMap<K> extends MergedLibTask {
     @Override
     public void run() {
         int currentTick = Bukkit.getCurrentTick();
-        boolean popped = false;
+        boolean popped = false;  //历史遗留，原本是要手动去LibScheduler来更新的，现在变成上面自己调用会更新，不需要下面通知
         while (!heap.isEmpty()) {
             KeyedMergedLibTask<K> node = heap.get(0);
             int timestamp = node.getInt();
@@ -117,10 +117,6 @@ public class TimestampMap<K> extends MergedLibTask {
             popped = true;
             K key = node.getKey();
             map.remove(key);
-            if (key instanceof Runnable) {
-                Runnable runnable = (Runnable) key;
-                runnable.run();
-            }
             node.run();
         }
 
