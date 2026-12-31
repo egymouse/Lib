@@ -8,7 +8,7 @@ import org.ajls.lib.queue.IndexedIntI;
 import org.checkerframework.checker.units.qual.K;
 
 public class MergedLibTask implements IndexedIntI, Runnable {
-    int timestamp;
+    int timestamp = -1;
     int index = -1;
     boolean cancel = false;
 
