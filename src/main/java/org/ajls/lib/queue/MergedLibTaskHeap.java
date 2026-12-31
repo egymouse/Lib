@@ -13,6 +13,15 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
         this.comparator = comparator;
     }
 
+    public MergedLibTaskHeap() {
+        this(new Comparator<MergedLibTask>() {
+            @Override
+            public int compare(MergedLibTask o1, MergedLibTask o2) {
+                return Integer.compare(o1.getInt(), o2.getInt());
+            }
+        });
+    }
+
 
     @Override
     public int getInt() {
@@ -105,6 +114,16 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
     public void update(E heapNode) {
         this.siftUp(heapNode.getIndex());
         this.siftDown(heapNode.getIndex());
+    }
+
+    public void updateElement(E heapNode, int newValue) {
+        int oldValue = heapNode.getInt();
+        heapNode.setInt(newValue);
+        if (oldValue >= newValue) {
+            this.siftUp(heapNode.getIndex());
+        } else {
+            this.siftDown(heapNode.getIndex());
+        }
     }
 
     private void siftUp(int index) {

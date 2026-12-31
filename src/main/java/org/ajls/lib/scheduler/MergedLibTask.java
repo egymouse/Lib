@@ -7,7 +7,7 @@ import org.ajls.lib.queue.IndexedIntGetRunnableI;
 import org.ajls.lib.queue.IndexedIntI;
 import org.checkerframework.checker.units.qual.K;
 
-public class MergedLibTask implements IndexedIntGetRunnableI {
+public class MergedLibTask implements IndexedIntI, Runnable {
     int timestamp;
     int index = -1;
 
@@ -18,6 +18,7 @@ public class MergedLibTask implements IndexedIntGetRunnableI {
         return timestamp;
     }
 
+    @Override
     public void setInt(int timestamp) {
         this.timestamp = timestamp;
     }

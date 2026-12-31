@@ -10,7 +10,7 @@ import java.util.HashMap;
 
 public class TimestampMap<K> implements LibTask {
     public HashMap<K, KeyedMergedLibTask<K>> map = new HashMap<>();
-    private final IndexedIntBinaryHeap heap = new IndexedIntBinaryHeap();
+    private final MergedLibTaskHeap<KeyedMergedLibTask<K>> heap = new MergedLibTaskHeap<>();
     private final HeapNode<TimestampMap<K>> timestampMapHeapNode = new HeapNode<>(this);
 
     public TimestampMap() {
@@ -82,7 +82,7 @@ public class TimestampMap<K> implements LibTask {
 
     }
 
-    public IndexedIntBinaryHeap getHeap() {
+    public MergedLibTaskHeap<KeyedMergedLibTask<K>> getHeap() {
         return heap;
     }
 
@@ -103,7 +103,7 @@ public class TimestampMap<K> implements LibTask {
         int currentTick = Bukkit.getCurrentTick();
         boolean popped = false;
         while (!heap.isEmpty()) {
-            KeyedMergedLibTask<K> node = (KeyedMergedLibTask<K>) heap.get(0);
+            KeyedMergedLibTask<K> node = heap.get(0);
             int timestamp = node.getInt();
             if (timestamp > currentTick) {
                 break;
