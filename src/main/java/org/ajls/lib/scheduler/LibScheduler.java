@@ -8,6 +8,7 @@ import org.bukkit.Bukkit;
 import java.util.Comparator;
 
 public class LibScheduler {
+    //这个不支持查询index
     private static final IndexedBinaryHeap<LibTask> LibTaskHeap = new IndexedBinaryHeap<>(
             new Comparator<LibTask>() {
                 @Override

@@ -2,12 +2,16 @@ package org.ajls.lib.scheduler;
 
 import org.ajls.lib.index.Indexed;
 import org.ajls.lib.integer.Int;
+import org.ajls.lib.queue.IndexedIntGetI;
+import org.ajls.lib.queue.IndexedIntGetRunnableI;
 import org.ajls.lib.queue.IndexedIntI;
 import org.checkerframework.checker.units.qual.K;
 
-public class MergedLibTask implements IndexedIntI {
+public class MergedLibTask implements IndexedIntGetRunnableI {
     int timestamp;
     int index = -1;
+
+    //所有对MergedLibTask的调用都可以写成对IndexedIntGetRunnableI的调用(LibScheduler)
 
     @Override
     public int getInt() {
@@ -18,12 +22,12 @@ public class MergedLibTask implements IndexedIntI {
         this.timestamp = timestamp;
     }
 
-
+    @Override
     public int getIndex() {
         return index;
     }
 
-
+    @Override
     public void setIndex(int index) {
         this.index = index;
     }
@@ -35,6 +39,7 @@ public class MergedLibTask implements IndexedIntI {
         this.timestamp = timestamp;
     }
 
+    @Override
     public void run() {
 
     }
