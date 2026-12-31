@@ -18,6 +18,8 @@ public class MergedLibTask implements IndexedIntI, Runnable {
         return timestamp;
     }
 
+
+    //todo 以堆顶元素作为任务的不需要这个，也不需要timestamp，建议吧MergedLibTask抽象成interface
     @Override
     public void setInt(int timestamp) {
         this.timestamp = timestamp;

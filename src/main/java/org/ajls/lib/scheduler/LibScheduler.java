@@ -22,7 +22,7 @@ public class LibScheduler {
     //todo 维护一个堆的堆很麻烦 尤其是内部堆tick的时候你怎么知道这个堆是否注册，如果注册是否更新了顶部元素
 
 
-    private static final MergedLibTaskHeap<MergedLibTask> MergedLibTaskHeap = new MergedLibTaskHeap<>(
+    private static final MergedLibTaskHeap<MergedLibTask> mergedLibTaskHeap = new MergedLibTaskHeap<>(
             new Comparator<MergedLibTask>() {
                 @Override
                 public int compare(MergedLibTask o1, MergedLibTask o2) {
@@ -32,7 +32,7 @@ public class LibScheduler {
     );
 
     public static MergedLibTaskHeap<MergedLibTask> getMergedLibTaskHeap() {
-        return MergedLibTaskHeap;
+        return mergedLibTaskHeap;
     }
 
     public static IndexedBinaryHeap<LibTask>  getLibTaskHeap() {
@@ -46,16 +46,20 @@ public class LibScheduler {
     }
 
     public static void registerTask(MergedLibTask mergedLibTask) {
-        MergedLibTaskHeap.insert(mergedLibTask);
+        mergedLibTaskHeap.insert(mergedLibTask);
+    }
+
+
+    public static void updateTask(MergedLibTask mergedLibTask) {
+        mergedLibTaskHeap.update(mergedLibTask);
     }
 
     public static void updateTask(MergedLibTask mergedLibTask, int timestamp) {
-        mergedLibTask.setInt(timestamp);
-        MergedLibTaskHeap.update(mergedLibTask);
+        mergedLibTaskHeap.updateElement(mergedLibTask, timestamp);
     }
 
     public static void unregisterTask(MergedLibTask mergedLibTask) {
-        MergedLibTaskHeap.remove(mergedLibTask.getIndex());
+        mergedLibTaskHeap.remove(mergedLibTask.getIndex());
     }
 
 
@@ -79,13 +83,13 @@ public class LibScheduler {
 
         }
 
-        while (!MergedLibTaskHeap.isEmpty()) {
-            MergedLibTask mergedLibTask = MergedLibTaskHeap.get(0);
+        while (!mergedLibTaskHeap.isEmpty()) {
+            MergedLibTask mergedLibTask = mergedLibTaskHeap.get(0);
             int timestamp = mergedLibTask.getInt();
             if (timestamp <= currentTick) {
                 mergedLibTask.run();
                 if (mergedLibTask.getIndex() >= 0) {
-                    MergedLibTaskHeap.update(mergedLibTask);
+                    mergedLibTaskHeap.update(mergedLibTask);
                 }
             }
             else {

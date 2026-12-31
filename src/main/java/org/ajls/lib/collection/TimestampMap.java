@@ -4,17 +4,17 @@ import org.ajls.lib.queue.*;
 import org.ajls.lib.scheduler.KeyedMergedLibTask;
 import org.ajls.lib.scheduler.LibScheduler;
 import org.ajls.lib.scheduler.LibTask;
+import org.ajls.lib.scheduler.MergedLibTask;
 import org.bukkit.Bukkit;
 
 import java.util.HashMap;
 
-public class TimestampMap<K> implements LibTask {
+public class TimestampMap<K> extends MergedLibTask {
     public HashMap<K, KeyedMergedLibTask<K>> map = new HashMap<>();
     private final MergedLibTaskHeap<KeyedMergedLibTask<K>> heap = new MergedLibTaskHeap<>();
-    private final HeapNode<TimestampMap<K>> timestampMapHeapNode = new HeapNode<>(this);
 
     public TimestampMap() {
-        LibScheduler.getLibTaskHeap().insert(timestampMapHeapNode.widen());
+        LibScheduler.registerTask(this);
     }
 
 
@@ -30,7 +30,7 @@ public class TimestampMap<K> implements LibTask {
             int index = node.getIndex();
             heap.remove(index);
             if (index == 0) {
-                LibScheduler.getLibTaskHeap().update(timestampMapHeapNode.widen());
+                LibScheduler.updateTask(this);
             }
         }
     }
@@ -57,7 +57,7 @@ public class TimestampMap<K> implements LibTask {
                 heap.updateElement(node, currentTick+offset);
             }
 
-            LibScheduler.getLibTaskHeap().update(timestampMapHeapNode.widen());
+            LibScheduler.updateTask(this);
         }
     }
 
@@ -91,11 +91,16 @@ public class TimestampMap<K> implements LibTask {
     }
 
     @Override
-    public int getTimestamp() {
+    public int getInt() {
         if (heap.isEmpty()) {
             return Integer.MAX_VALUE;
         }
         return heap.get(0).getInt();
+    }
+
+    @Override
+    public void setInt(int timestamp) {
+
     }
 
     @Override
