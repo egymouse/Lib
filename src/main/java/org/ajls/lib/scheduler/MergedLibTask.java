@@ -10,6 +10,7 @@ import org.checkerframework.checker.units.qual.K;
 public class MergedLibTask implements IndexedIntI, Runnable {
     int timestamp;
     int index = -1;
+    boolean cancel = false;
 
     //所有对MergedLibTask的调用都可以写成对IndexedIntGetRunnableI的调用(LibScheduler)
 
@@ -46,4 +47,12 @@ public class MergedLibTask implements IndexedIntI, Runnable {
     public void run() {
 
     }
+//
+//    public void cancel() {
+//        this.cancel = true;
+//    }
+//
+//    public boolean isCancelled() {
+//        return this.cancel;
+//    }
 }

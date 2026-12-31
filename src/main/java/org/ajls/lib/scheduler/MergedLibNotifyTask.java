@@ -31,4 +31,9 @@ public class MergedLibNotifyTask extends MergedLibTask{
             notifyHelper(this.heapToNotify);
         }
     }
+
+
+    public void cancel() {
+        heapToNotify.remove(getIndex());
+    }
 }
