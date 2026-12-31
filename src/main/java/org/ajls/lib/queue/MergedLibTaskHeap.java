@@ -1,5 +1,6 @@
 package org.ajls.lib.queue;
 
+import org.ajls.lib.scheduler.MergedLibNotifyTask;
 import org.ajls.lib.scheduler.MergedLibTask;
 import org.bukkit.Bukkit;
 
@@ -73,6 +74,10 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
             this.heapArray[this.size] = heapNode;
             heapNode.setIndex(this.size);
             this.siftUp(this.size++);
+
+            if (heapNode instanceof MergedLibNotifyTask mergedLibNotifyTask) {
+                mergedLibNotifyTask.setHeapToNotify(this);
+            }
             return heapNode;
         }
     }
