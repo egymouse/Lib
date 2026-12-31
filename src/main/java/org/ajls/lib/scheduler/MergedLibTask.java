@@ -2,13 +2,14 @@ package org.ajls.lib.scheduler;
 
 import org.ajls.lib.index.Indexed;
 import org.ajls.lib.integer.Int;
+import org.ajls.lib.integer.IntC;
 import org.ajls.lib.queue.IndexedIntGetI;
 import org.ajls.lib.queue.IndexedIntGetRunnableI;
 import org.ajls.lib.queue.IndexedIntI;
 import org.checkerframework.checker.units.qual.K;
 
 public class MergedLibTask implements IndexedIntI, Runnable {
-    int timestamp = -1;
+    IntC intC = new IntC();
     int index = -1;
     boolean cancel = false;
 
@@ -16,14 +17,18 @@ public class MergedLibTask implements IndexedIntI, Runnable {
 
     @Override
     public int getInt() {
-        return timestamp;
+        return intC.getInt();
     }
 
 
     //todo 以堆顶元素作为任务的不需要这个，也不需要timestamp，建议吧MergedLibTask抽象成interface
     @Override
     public void setInt(int timestamp) {
-        this.timestamp = timestamp;
+        setInt(timestamp);
+    }
+
+    public IntC getIntHandle() {
+        return intC;
     }
 
     @Override
@@ -37,10 +42,10 @@ public class MergedLibTask implements IndexedIntI, Runnable {
     }
 
     public MergedLibTask() {
-
+        setInt(-1);
     }
     public MergedLibTask(int timestamp){
-        this.timestamp = timestamp;
+        setInt(timestamp);
     }
 
     @Override

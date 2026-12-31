@@ -16,7 +16,7 @@ public class MergedLibNotifyTask extends MergedLibTask{
 
     @Override
     public void setInt(int timestamp) {
-        this.timestamp = timestamp;
+        super.setInt(timestamp);
         notifyHeap();
     }
 
