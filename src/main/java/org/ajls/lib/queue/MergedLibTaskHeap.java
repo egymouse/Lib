@@ -1,7 +1,7 @@
 package org.ajls.lib.queue;
 
-import org.ajls.lib.scheduler.LibTask;
 import org.ajls.lib.scheduler.MergedLibTask;
+import org.bukkit.Bukkit;
 
 import java.util.Comparator;
 
@@ -31,12 +31,32 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
         return get(0).getInt();
     }
 
+    @Override
     public void setInt(int timestamp) {
         //对不起这个不支持更改
     }
 
+    @Override
+    public void run() {
+        int currentTick = Bukkit.getCurrentTick();
+        while (!this.isEmpty()) {
+            E mergedLibTask = this.get(0);
+            int timestamp = mergedLibTask.getInt();
+            if (timestamp <= currentTick) {
+                mergedLibTask.run();
+                if (mergedLibTask.getIndex() >= 0) {
+                    this.update(mergedLibTask);
+                }
+            }
+            else {
+                break;
+            }
+        }
+    }
 
-    private E[] heap = (E[]) new MergedLibTask[128]; // CraftBukkit - reduce default size
+
+
+    private E[] heapArray = (E[]) new MergedLibTask[128]; // CraftBukkit - reduce default size
     private int size;
 
 
@@ -44,13 +64,13 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
         if (heapNode.getIndex() >= 0) {
             throw new IllegalStateException("OW KNOWS!");
         } else {
-            if (this.size == this.heap.length) {
+            if (this.size == this.heapArray.length) {
                 E[] newHeap = (E[]) new MergedLibTask[this.size << 1];
-                System.arraycopy(this.heap, 0, newHeap, 0, this.size);
-                this.heap = newHeap;
+                System.arraycopy(this.heapArray, 0, newHeap, 0, this.size);
+                this.heapArray = newHeap;
             }
 
-            this.heap[this.size] = heapNode;
+            this.heapArray[this.size] = heapNode;
             heapNode.setIndex(this.size);
             this.siftUp(this.size++);
             return heapNode;
@@ -62,16 +82,16 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
             throw new IndexOutOfBoundsException();
         }
 
-        E removed = this.heap[index];
+        E removed = this.heapArray[index];
 
         if (index == this.size - 1) {
-            this.heap[--this.size] = null;
+            this.heapArray[--this.size] = null;
         }
         else {
-            E last = this.heap[--this.size];
-            this.heap[this.size] = null;
+            E last = this.heapArray[--this.size];
+            this.heapArray[this.size] = null;
 
-            this.heap[index] = last;
+            this.heapArray[index] = last;
             last.setIndex(index);
             if (comparator.compare(removed, last) >= 0) {
                 siftUp(index);
@@ -86,7 +106,7 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
 
     public void clear() {
         while (this.size > 0) {
-            heap[--this.size] = null;
+            heapArray[--this.size] = null;
         }
     }
 
@@ -94,14 +114,14 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
         if (index < 0 || index >= this.size) {
             throw new IndexOutOfBoundsException();
         }
-        return this.heap[index];
+        return this.heapArray[index];
     }
 
     public E pop() {
-        E minNode = this.heap[0];
+        E minNode = this.heapArray[0];
 
-        this.heap[0] = this.heap[--this.size];
-        this.heap[this.size] = null;
+        this.heapArray[0] = this.heapArray[--this.size];
+        this.heapArray[this.size] = null;
         if (this.size > 0) {
             this.siftDown(0);
         }
@@ -127,27 +147,27 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
     }
 
     private void siftUp(int index) {
-        E heapNode = this.heap[index];
+        E heapNode = this.heapArray[index];
 
         int parentIdx;
         for (; index > 0; index = parentIdx) {
             parentIdx = (index - 1) >> 1;
-            E parentNode = this.heap[parentIdx];
+            E parentNode = this.heapArray[parentIdx];
 
             if (comparator.compare(heapNode, parentNode) >= 0) {
                 break;
             }
 
-            this.heap[index] = parentNode;
+            this.heapArray[index] = parentNode;
             parentNode.setIndex(index);
         }
 
-        this.heap[index] = heapNode;
+        this.heapArray[index] = heapNode;
         heapNode.setIndex(index);
     }
 
     private void siftDown(int index) {
-        E heapNode = this.heap[index];
+        E heapNode = this.heapArray[index];
 
         while (true) {
             int leftChildIdx = 1 + (index << 1);
@@ -157,7 +177,7 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
                 break;
             }
 
-            E leftNode = this.heap[leftChildIdx];
+            E leftNode = this.heapArray[leftChildIdx];
 
             E rightNode;
 
@@ -167,7 +187,7 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
 
 
             if (rightChildIdx < this.size) {
-                rightNode = this.heap[rightChildIdx];
+                rightNode = this.heapArray[rightChildIdx];
                 if (comparator.compare(leftNode, rightNode) >= 0) {
                     childNode = rightNode;
                     childIdx = rightChildIdx;
@@ -177,12 +197,12 @@ public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
             if (comparator.compare(childNode, heapNode) >= 0) {
                 break;
             }
-            this.heap[index] = childNode;
+            this.heapArray[index] = childNode;
             childNode.setIndex(index);
             index = childIdx;
         }
 
-        this.heap[index] = heapNode;
+        this.heapArray[index] = heapNode;
         heapNode.setIndex(index);
     }
 

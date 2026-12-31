@@ -20,6 +20,7 @@ public class LibScheduler {
             }
     );
     //todo 维护一个堆的堆很麻烦 尤其是内部堆tick的时候你怎么知道这个堆是否注册，如果注册是否更新了顶部元素
+    //todo 对于现在架构是直接写死在代码手动更新上层堆，如果需要多实例就需要维护到上层堆的索引手动更新
 
 
     private static final MergedLibTaskHeap<MergedLibTask> mergedLibTaskHeap = new MergedLibTaskHeap<>(
@@ -33,16 +34,6 @@ public class LibScheduler {
 
     public static MergedLibTaskHeap<MergedLibTask> getMergedLibTaskHeap() {
         return mergedLibTaskHeap;
-    }
-
-    public static IndexedBinaryHeap<LibTask>  getLibTaskHeap() {
-        return LibTaskHeap;
-    }
-
-
-    public static void registerTask(LibTask libTask) {
-        HeapNode<LibTask> heapNode = new HeapNode<>(libTask);
-        LibTaskHeap.insert(heapNode);
     }
 
     public static void registerTask(MergedLibTask mergedLibTask) {
@@ -83,19 +74,7 @@ public class LibScheduler {
 
         }
 
-        while (!mergedLibTaskHeap.isEmpty()) {
-            MergedLibTask mergedLibTask = mergedLibTaskHeap.get(0);
-            int timestamp = mergedLibTask.getInt();
-            if (timestamp <= currentTick) {
-                mergedLibTask.run();
-                if (mergedLibTask.getIndex() >= 0) {
-                    mergedLibTaskHeap.update(mergedLibTask);
-                }
-            }
-            else {
-                break;
-            }
-        }
+        mergedLibTaskHeap.run();
     }
 
 
