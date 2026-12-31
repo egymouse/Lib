@@ -5,7 +5,7 @@ import org.ajls.lib.scheduler.MergedLibTask;
 
 import java.util.Comparator;
 
-public class MergedLibTaskHeap<E extends MergedLibTask> {
+public class MergedLibTaskHeap<E extends MergedLibTask> extends MergedLibTask{
 
     private final Comparator<? super E> comparator;
 
@@ -14,7 +14,17 @@ public class MergedLibTaskHeap<E extends MergedLibTask> {
     }
 
 
+    @Override
+    public int getInt() {
+        if (isEmpty()) {
+            return Integer.MAX_VALUE;
+        }
+        return get(0).getInt();
+    }
 
+    public void setInt(int timestamp) {
+        //对不起这个不支持更改
+    }
 
 
     private E[] heap = (E[]) new MergedLibTask[128]; // CraftBukkit - reduce default size
